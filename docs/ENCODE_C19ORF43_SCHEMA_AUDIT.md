@@ -23,17 +23,20 @@ Both reference files below were downloaded and passed both ENCODE-declared MD5 a
 
 Keep these as separate reference tables. Join them through OligoID; do not conflate guide spacer coordinates with the target interval coordinates.
 
-## Interpretation of the blank fifth field
+## Field-5 interpretation: previous annotation hypothesis rejected
 
-The EngreitzLab CRISPRi-FlowFISH pipeline README describes the guide-design columns in order, including a fifth field named `score`, and explicitly states that this guide-design score is not used by the pipeline. The blank fifth field in the downloaded quantification TSVs is consistent with that design-score field.
+An earlier provisional interpretation equated the fifth field of the 17-column quantification TSV with the fifth column (`score`) in a separate guide-design table. That equivalence is **not established** and is contradicted by the replicate audit below. The guide-design table's fifth-column definition must not be transferred to the merged quantification TSV by position alone.
 
-Therefore:
-- Do not interpret a blank fifth field as a missing Flow-FISH expression measurement.
-- Do not replace blanks with zero.
-- Do not discard guides solely because this field is blank.
-- Retain the field as missing until the complete 17-column merged-file schema is explicitly mapped.
+The field-5 values vary substantially for the same composite guide key across the four PCR files within every biological replicate. This rules out treating the observed field as a fixed, replicate-invariant guide-design annotation. Its exact meaning (for example, a count or another per-library/per-assay quantity) remains unresolved pending the source schema and pipeline lineage.
 
-The pipeline's downstream guide filtering uses guide sequence length, off-target score, sum of cells, and number of observed bins; its conversion script does not use the guide-design `score` field. The exact column mapping for every field in the ENCODE 17-column TSV must still be documented from the original file schema and pipeline lineage before quantitative modeling.
+Operational safeguards:
+- Preserve the original field-5 values separately for every file / PCR replicate.
+- Preserve blank values as missing; do not replace them with zero.
+- Do not average across PCR files until the field's semantics and the pipeline's intended technical-replicate aggregation are verified.
+- Do not discard guides based on field 5.
+- Do not call field 5 an expression measurement or raw count until the 17-column mapping is confirmed.
+
+The separate guide-design reference remains useful for sequence and OligoID reconciliation, but its `score` column is not evidence of the meaning of field 5 in these processed TSVs.
 
 ## BinA counterpart located
 
@@ -44,7 +47,7 @@ The related functional-characterization series `ENCSR101JKC` identifies `ENCSR30
 | 1 | ENCFF409JKF (2,308,202; 69fab2c5d514a9175de42bf2865a61da) | ENCFF578SHH (2,307,452; f1921f020c7f87c5b5381698103036c5) | ENCFF026QAO (2,307,165; 77991d87678a2d9a703b459699fa0661) | ENCFF116UUT (2,307,577; 0d63276a137cbb56734f442ee91264db) |
 | 2 | ENCFF386PMA (2,305,501; 554b5473c184357ff10156796b5f4f3a) | ENCFF675XRK (2,305,647; 2223b01f1e6faffc892eb3e5e3395938) | ENCFF505OUX (2,307,565; b6541a8cd7a0e3460e972eeeac62419d) | ENCFF288ZDV (2,307,806; 8b912f5f3cabaaf7a76e60c28b8f2d20) |
 
-The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is confirmed by the individual ENCODE file records. All eight records were individually checked on 2026-12-26: each is released, TSV, guide quantifications, hg19, with the biological and technical replicate fields matching the aliases. Exact byte sizes and MD5 checksums are recorded in `data/manifests/encode_encsr308osk.json`. The binA files are metadata-cleared for download; local checksum verification remains pending. The related series also lists binC, binD, binE, and binF experiments; they are candidate additional sorted fractions, not yet part of the verified binA/binB intake.
+The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is confirmed by the individual ENCODE file records. All eight records were individually checked on 2026-12-26: each is released, TSV, guide quantifications, hg19, with the biological and technical replicate fields matching the aliases. Exact byte sizes and MD5 checksums are recorded in `data/manifests/encode_encsr308osk.json`. The binA files were downloaded locally on 2026-12-26; all eight passed exact byte-size and MD5 verification. The related series also lists binC, binD, binE, and binF experiments; they are candidate additional sorted fractions, not yet part of the verified binA/binB intake.
 
 ## Important limits / open questions
 
@@ -79,6 +82,8 @@ A user-run identity audit constructed a composite key from 17-column fields 4, 7
 
 This supports a complete one-to-one guide-record join between the two sorted fractions using the audited composite key. It does not yet prove that the key is a canonical guide identifier or that every row is an independent guide; the reference OligoID mapping should still be reconciled.
 
-Field-5 missingness by classification is structured. In binA, each of four files (ENCFF288ZDV, ENCFF386PMA, ENCFF505OUX, ENCFF675XRK) has 35 missing field-5 values, all classified as targeting / NA; the other four files have none. In binB, each of four files (ENCFF295VEI, ENCFF690MAS, ENCFF825WSH, ENCFF918IIP) has 61 missing values: 58 targeting / NA and 3 negative_control / NA; the other four files have none. The user output reports counts by class, not the exact identities of missing keys. Next verify missing-key set concordance across PCR replicates and compare field-5 values for the same keys across all technical replicates. Do not impute or filter on this field before its lineage and semantics are confirmed.
+Field-5 missingness by classification is structured. In binA, each of four files (ENCFF288ZDV, ENCFF386PMA, ENCFF505OUX, ENCFF675XRK) has 35 missing field-5 values, all classified as targeting / NA; the other four files have none. In binB, each of four files (ENCFF295VEI, ENCFF690MAS, ENCFF825WSH, ENCFF918IIP) has 61 missing values: 58 targeting / NA and 3 negative_control / NA; the other four files have none. A follow-up PCR consistency audit found that, within each biological replicate, the missing field-5 key set is identical across all four PCR files: binA biological replicate 1 has 0 missing keys, binA replicate 2 has 35; binB replicate 1 has 0, and binB replicate 2 has 61. Thus missingness is concordant across PCR files within a biological replicate, but differs between biological replicates and fractions.
+
+For every biological replicate in both fractions, field-5 values differ across PCR files for every key with complete values (11,613 keys in biological replicate 1; 11,578 in binA replicate 2; 11,551 in binB replicate 2). The missing keys account for the remainder in replicate 2. Example values for the same guide vary strongly across PCR files (e.g. binA replicate 1: 0, 2, 6, 5; binB replicate 1: 29, 7, 8, 12). This is evidence that field 5 is not a fixed guide-design annotation. It appears replicate/library-specific, but its precise biological/statistical meaning remains unresolved. Do not impute, filter, or aggregate it until schema and pipeline provenance are verified.
 
 The paired guide universe is structurally complete across binA and binB. Quantitative analysis remains blocked pending exact 17-column schema mapping, bin definitions, pipeline normalization/fraction combination, and replicate-level value provenance.
