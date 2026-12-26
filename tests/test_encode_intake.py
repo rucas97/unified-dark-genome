@@ -1,6 +1,6 @@
 import json
 
-from scripts.inspect_encode_experiment import summarize
+from unified_dark_genome.data.encode import summarize
 
 
 def test_summarize_embedded_encode_file_metadata():
@@ -8,20 +8,18 @@ def test_summarize_embedded_encode_file_metadata():
         "accession": "ENCSR000AAA",
         "assay_title": "CRISPR screen",
         "status": "released",
-        "files": [
-            {
-                "accession": "ENCFF000AAA",
-                "file_format": "tsv",
-                "output_type": "replicated peaks",
-                "assembly": "GRCh38",
-                "status": "released",
-                "md5sum": "abc123",
-                "file_size": 1024,
-                "href": "/files/ENCFF000AAA/@@download/ENCFF000AAA.tsv",
-                "replicates": [{"accession": "1"}],
-                "audit": {"WARNING": [{"category": "example"}]},
-            }
-        ],
+        "files": [{
+            "accession": "ENCFF000AAA",
+            "file_format": "tsv",
+            "output_type": "replicated peaks",
+            "assembly": "GRCh38",
+            "status": "released",
+            "md5sum": "abc123",
+            "file_size": 1024,
+            "href": "/files/ENCFF000AAA/@@download/ENCFF000AAA.tsv",
+            "replicates": [{"accession": "1"}],
+            "audit": {"WARNING": [{"category": "example"}]},
+        }],
     }
     result = summarize(payload)
     assert result["accession"] == "ENCSR000AAA"
