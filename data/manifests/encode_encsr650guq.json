@@ -43,12 +43,6 @@
       "md5sum": "639ff08d561897db6f5457664184c10c",
       "file_size": 2306732,
       "status": "released",
-      "biological_replicates": [
-        1
-      ],
-      "technical_replicates": [
-        "1_2"
-      ],
       "alias": "C19orf43-1-B-2.guide_level_per_rep.tsv"
     },
     {
@@ -60,12 +54,6 @@
       "md5sum_base64": "x5/KTkcVHHdfaQJ1GebPRQ==",
       "file_size": 2306725,
       "status": "released",
-      "biological_replicates": [
-        1
-      ],
-      "technical_replicates": [
-        "1_1"
-      ],
       "alias": "C19orf43-1-B-1.guide_level_per_rep.tsv"
     },
     {
@@ -96,12 +84,6 @@
       "md5sum": "4cbe742295072818050791541c017b49",
       "file_size": 2306521,
       "status": "released",
-      "biological_replicates": [
-        2
-      ],
-      "technical_replicates": [
-        "2_1"
-      ],
       "alias": "C19orf43-2-B-1.guide_level_per_rep.tsv"
     },
     {
@@ -120,7 +102,6 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "md5sum": "39187394fecf864f745f6829eb7a69ac",
-      "file_size": 2306770,
       "status": "released",
       "alias": "C19orf43-2-B-3.guide_level_per_rep.tsv"
     },
@@ -145,7 +126,8 @@
       "The file inventory is from the ENCODE analysis record; run the repository metadata inspector to independently refresh all file metadata and audit objects before downloading.",
       "Technical replicate identifiers and biological replicate mappings must be rechecked against each individual file record. The manifest records aliases and replicate metadata only where explicitly visible in the source.",
       "No quantitative values have been downloaded or analyzed yet.",
-      "Do not treat technical PCR replicates as independent biological replicates."
+      "Do not treat technical PCR replicates as independent biological replicates.",
+      "The file aliases contain replicate/bin labels, but biological and technical replicate fields have not been assigned from aliases alone; the underlying ENCODE replicate objects must be inspected."
     ]
   },
   "analysis_readiness": {
