@@ -50,7 +50,11 @@
       "technical_replicates": [
         "1_2"
       ],
-      "md5sum_base64": "Y5/wjVYYl9tvVFdmQYTBDA=="
+      "md5sum_base64": "Y5/wjVYYl9tvVFdmQYTBDA==",
+      "href": "/files/ENCFF979IHY/@@download/ENCFF979IHY.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF693URG",
@@ -67,7 +71,11 @@
       ],
       "technical_replicates": [
         "1_1"
-      ]
+      ],
+      "href": "/files/ENCFF693URG/@@download/ENCFF693URG.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF870UST",
@@ -84,7 +92,11 @@
       "technical_replicates": [
         "1_3"
       ],
-      "md5sum_base64": "et9bFSlnFTDiyF/c/NVBqQ=="
+      "md5sum_base64": "et9bFSlnFTDiyF/c/NVBqQ==",
+      "href": "/files/ENCFF870UST/@@download/ENCFF870UST.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF614ZRV",
@@ -101,7 +113,11 @@
       "technical_replicates": [
         "1_4"
       ],
-      "md5sum_base64": "vMOxgN8EJZih1j+JPesz0Q=="
+      "md5sum_base64": "vMOxgN8EJZih1j+JPesz0Q==",
+      "href": "/files/ENCFF614ZRV/@@download/ENCFF614ZRV.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF918IIP",
@@ -118,7 +134,11 @@
       "technical_replicates": [
         "2_1"
       ],
-      "md5sum_base64": "TL50IpUHKBgFB5FUHAF7SQ=="
+      "md5sum_base64": "TL50IpUHKBgFB5FUHAF7SQ==",
+      "href": "/files/ENCFF918IIP/@@download/ENCFF918IIP.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF295VEI",
@@ -135,7 +155,11 @@
       "technical_replicates": [
         "2_2"
       ],
-      "md5sum_base64": "AD9NfffClGt8muEVKB4Kpw=="
+      "md5sum_base64": "AD9NfffClGt8muEVKB4Kpw==",
+      "href": "/files/ENCFF295VEI/@@download/ENCFF295VEI.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF690MAS",
@@ -152,7 +176,11 @@
       "technical_replicates": [
         "2_3"
       ],
-      "md5sum_base64": "ORhzlP7Phk90X2gp63pprA=="
+      "md5sum_base64": "ORhzlP7Phk90X2gp63pprA==",
+      "href": "/files/ENCFF690MAS/@@download/ENCFF690MAS.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     },
     {
       "accession": "ENCFF825WSH",
@@ -169,7 +197,11 @@
       "technical_replicates": [
         "2_4"
       ],
-      "md5sum_base64": "07uOCXlTpcxe6q40AHO9Wg=="
+      "md5sum_base64": "07uOCXlTpcxe6q40AHO9Wg==",
+      "href": "/files/ENCFF825WSH/@@download/ENCFF825WSH.tsv",
+      "no_file_available": false,
+      "processed": true,
+      "analysis_accession": "ENCAN591FIN"
     }
   ],
   "acquisition": {
