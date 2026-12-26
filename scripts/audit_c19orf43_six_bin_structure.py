@@ -45,7 +45,7 @@ def load_manifest_records():
             alias_matches = re.findall(
                 r"(?:^|-)bin([A-F])(?:-|_)", alias
             ) + re.findall(
-                r"^C19orf43-\\d+-([A-F])-\\d+\\.guide_level_per_rep\\.tsv$",
+                r"^C19orf43-\d+-([A-F])-\d+\.guide_level_per_rep\.tsv$",
                 alias,
             )
             alias_fractions = set(alias_matches)
