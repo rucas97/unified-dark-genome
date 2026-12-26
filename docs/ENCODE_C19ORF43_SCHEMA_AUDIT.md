@@ -194,3 +194,26 @@ The composite key is built from 1-based TSV fields 4, 7, and 12–17. The result
 **What this unlocks:** a complete matched guide-record matrix across all six sorted fractions and all PCR/biological replicate files can now be constructed without losing rows due to cross-fraction key mismatches. Keep PCR replicates nested within biological replicate, and preserve each file's original values and missingness.
 
 **What remains blocked:** the exact 17-column schema and field-5 lineage; the mapping of the composite key to OligoID; the exact sorter parameters and bin boundaries; and the upstream normalization/fraction-combination steps. Do not infer expression effects or fit the Flow-FISH MLE from structural overlap alone.
+
+
+## Canonical guide-identity reconciliation (2026-12-26)
+
+The reproducible audit script `scripts/audit_c19orf43_canonical_guide_crosswalk.py` reconciles all 48 A–F quantification TSVs to the two ENCODE reference tables. The observed reference headers are `chr, start, end, GuideSequence, OligoID` and `OligoID, target`.
+
+**Reference integrity:**
+- `ENCFF287WXB`: 77,403 data rows, 77,403 unique guide sequences, and 77,403 unique OligoIDs. Sequence-to-OligoID and OligoID-to-sequence mappings are one-to-one.
+- `ENCFF647EBF`: 77,734 data rows and 77,734 unique OligoIDs; no OligoID has multiple target labels or duplicate OligoID-target rows.
+- Every guide-reference OligoID has a target-reference entry.
+
+**Quantification crosswalk:**
+- All 48 files contain 11,613 rows.
+- 1-based field 14 matches the guide-reference `GuideSequence` exactly for every row in every file.
+- Every field-14 sequence maps uniquely to an OligoID, and every resulting OligoID maps to exactly one target label.
+- There are zero unmatched sequences, ambiguous sequence-to-OligoID mappings, missing target mappings, or nonunique target mappings.
+- The field-14 sequence set is identical across all 48 files.
+
+This establishes the canonical identity path: quantification field 14 `GuideSequence` → `ENCFF287WXB` `OligoID` → `ENCFF647EBF` `target`.
+
+**Field 15 remains unresolved:** it exactly equals field 14 for 11,339 rows per file and differs for 274 rows per file. Preserve field 15 as a separate raw field; do not substitute it for field 14 or normalize the mismatches without source-schema evidence.
+
+The audit writes `results/encode_c19orf43_canonical_guide_crosswalk.json` locally. Raw TSVs and derived result JSON are not committed. This establishes guide identity and target linkage only; field-5 semantics, sort parameters, fraction normalization, expression effects, and MLE readiness remain unresolved.
