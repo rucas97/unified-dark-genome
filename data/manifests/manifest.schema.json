@@ -122,7 +122,10 @@
             ]
           },
           "md5sum": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "type": "string"
@@ -134,6 +137,29 @@
             }
           },
           "href": {
+            "type": "string"
+          },
+          "md5sum_base64": {
+            "type": "string"
+          },
+          "file_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "biological_replicates": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "technical_replicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alias": {
             "type": "string"
           }
         }
