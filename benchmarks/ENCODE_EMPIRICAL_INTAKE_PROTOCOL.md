@@ -116,3 +116,12 @@ In every quantification file, 1-based field 14 matches all 11,613 observed guide
 Field 15 is not interchangeable with field 14: it matches field 14 for 11,339 rows and differs for 274 rows in every file. Preserve it separately pending schema provenance. Reproduce the audit with `scripts/audit_c19orf43_canonical_guide_crosswalk.py`.
 
 **Updated gate:** canonical guide identity and target linkage are established. Quantitative reconstruction remains blocked by field-5 provenance, exact field schema, sorter parameters, and upstream normalization/fraction-combination procedures.
+
+
+## Field-14 / field-15 sequence discrepancy characterized (2026-12-26)
+
+A cross-file diagnostic of all 48 A–F guide-quantification TSVs resolved the previously open field-15 discrepancy. Each file has 11,339 exact field-14/field-15 matches and 274 mismatches. Across the full dataset there are 274 distinct mismatched pairs, and every pair recurs in all 48 files (13,152 mismatch observations). In every discrepant pair, field 15 is exactly field 14 with one additional leading G. The distinct pairs comprise 131 20→21 nt transitions and 143 21→22 nt transitions. No other mismatch relationship was observed.
+
+This is a consistent sequence-representation difference, not evidence of file corruption. It is compatible with a leading-G-prefixed guide representation, but the exact field label and construct/pipeline semantics are not established by sequence comparison alone. Preserve both fields verbatim. Continue to use field 14 as the canonical join key because it is the field that matches the ENCODE guide-reference GuideSequence exactly across all 48 files; do not trim, rewrite, or substitute field 15.
+
+This resolves the structural discrepancy but does not resolve the complete 17-column schema or field-5 lineage, and does not authorize PCR aggregation, expression-effect calculation, or MLE fitting.
