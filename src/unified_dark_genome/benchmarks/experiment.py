@@ -85,8 +85,8 @@ def run_experiment(*, seeds: tuple[int, ...] = tuple(range(20)),
     if output:
         destination = Path(output)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(result, indent=2, allow_nan=False) + chr(10),\n                               encoding="utf-8")
-    return result
+        destination.write_text(json.dumps(result, indent=2, allow_nan=False) + chr(10),
+                               encoding="utf-8")
 
 
 if __name__ == "__main__":
