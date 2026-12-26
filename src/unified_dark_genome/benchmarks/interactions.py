@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import numpy as np
+import numpy as np\nfrom scipy.stats import norm
 
 
 def simulate_pairwise_perturbations(*, n_modules: int = 200,
@@ -42,7 +42,9 @@ def simulate_pairwise_perturbations(*, n_modules: int = 200,
     pooled_variance = observations.var(axis=2, ddof=1).mean(axis=0)
     standard_error = np.sqrt(4.0 * pooled_variance / replicates_per_arm)
     z_score = contrast / np.maximum(standard_error, np.finfo(float).eps)
-    detected = np.abs(z_score) >= 1.96
+    p_values = 2.0 * norm.sf(np.abs(z_score))
+    fdr = benjamini_hochberg(p_values, alpha=0.05)
+    detected = fdr["rejected"]
 
     tp = int(np.sum(detected & has_interaction))
     fp = int(np.sum(detected & ~has_interaction))
@@ -62,6 +64,8 @@ def simulate_pairwise_perturbations(*, n_modules: int = 200,
         "seed": seed, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
         "precision": precision, "recall": recall, "specificity": specificity,
         "interaction_sign_accuracy": sign_accuracy,
+        "fdr_alpha": 0.05,
+        "mean_q_value": float(fdr["q_values"].mean()),
         "mean_absolute_contrast_null": (
             float(np.abs(contrast[~has_interaction]).mean())
             if (~has_interaction).any() else None
@@ -103,3 +107,27 @@ def run_interaction_grid(*, seeds: tuple[int, ...] = tuple(range(20)),
 if __name__ == "__main__":
     result = run_interaction_grid(output="results/pairwise_interaction_v0.json")
     print(json.dumps({"n_replicates": len(result["results"])}, indent=2))
+
+
+def benjamini_hochberg(p_values: np.ndarray, *, alpha: float = 0.05) -> dict:
+    """Benjamini-Hochberg step-up procedure with stable tie handling."""
+    p = np.asarray(p_values, dtype=float).ravel()
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be in (0, 1)")
+    if not np.isfinite(p).all() or np.any((p < 0) | (p > 1)):
+        raise ValueError("p_values must be finite and in [0, 1]")
+    m = p.size
+    if m == 0:
+        return {"rejected": np.zeros(0, dtype=bool), "q_values": np.zeros(0)}
+    order = np.argsort(p, kind="mergesort")
+    ranked = p[order]
+    thresholds = alpha * np.arange(1, m + 1) / m
+    passing = np.flatnonzero(ranked <= thresholds)
+    rejected = np.zeros(m, dtype=bool)
+    if passing.size:
+        rejected[order[:passing[-1] + 1]] = True
+    adjusted = ranked * m / np.arange(1, m + 1)
+    q_sorted = np.minimum.accumulate(adjusted[::-1])[::-1]
+    q_values = np.empty(m, dtype=float)
+    q_values[order] = np.minimum(q_sorted, 1.0)
+    return {"rejected": rejected, "q_values": q_values}
