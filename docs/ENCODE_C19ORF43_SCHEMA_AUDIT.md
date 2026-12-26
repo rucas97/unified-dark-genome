@@ -166,3 +166,12 @@ Each experiment's returned file records include eight released guide-quantificat
 **Acquisition status:** A and B have already been downloaded locally and passed ENCODE MD5 and exact byte-size checks. C, D, E, and F are confirmed in ENCODE metadata but have not yet been locally downloaded or checksum-verified. Do not describe all six fractions as locally acquired.
 
 **Interpretation:** A–F are the complete named sorted-fraction inventory for this C19orf43 series. This resolves the earlier uncertainty about whether C–F belong to the same assay. It does not resolve the exact numeric sort boundaries/means, the required matching sort-parameter file, or the 17-column TSV schema. The upstream MLE remains blocked until those are obtained and the per-library count field is traced to its generation step.
+
+
+## BinC–F local acquisition verified (2026-12-26)
+
+The C–F manifest builder retrieved and validated eight released hg19 guide-quantification TSV records per fraction, with two biological replicates and four PCR/technical replicates per biological replicate. The 32 files were downloaded locally. A separate user-run verification iterated over all 32 manifest entries and recomputed each file's exact byte size and MD5 against the manifest: **32 manifest entries, 32 verified, zero problems**.
+
+Together with the previously verified eight binA and eight binB files, all 48 guide-quantification TSVs across fractions A–F are now locally acquired and checksum-verified. Raw data remain local and are not committed to Git.
+
+This completes the six-fraction acquisition gate only. It does not resolve the 17-column field mapping, the meaning of field 5, or the exact sorter parameters. Quantitative reconstruction and MLE remain blocked until those provenance requirements are met.
