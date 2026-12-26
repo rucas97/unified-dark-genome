@@ -96,3 +96,12 @@ This establishes metadata coverage, not local acquisition. Only A and B were pre
 The C–F manifest builder validated eight released hg19 guide-quantification TSVs per fraction (two biological replicates × four PCR replicates). All 32 were downloaded. A separate local verification recomputed file sizes and MD5 checksums for every C–F manifest entry and returned **32 entries, 32 verified, zero problems**. Combined with the previously verified A–B files, the complete A–F set of 48 processed guide-quantification TSVs is now locally acquired and checksum-verified.
 
 This closes the data-acquisition gate, not the analysis gate. Preserve the raw files unchanged and excluded from Git. Before quantitative reconstruction, still obtain the matching sort-parameter file and establish the exact 17-column schema and field-5 lineage; then reproduce the upstream per-biological-replicate PCR aggregation and MLE inputs.
+
+
+## Six-fraction structural audit completed (2026-12-26)
+
+The local structural audit `scripts/audit_c19orf43_six_bin_structure.py` completed successfully on all 48 checksum-verified A–F guide-quantification TSVs. Every file contains 11,613 rows and 11,613 unique composite keys (zero duplicates). All eight files within each fraction have identical key sets, and all 15 pairwise comparisons between fractions have 11,613 shared keys with zero fraction-specific keys.
+
+The composite key uses 1-based fields 4, 7, and 12–17. This demonstrates complete structural matching under the audit's key definition; canonical OligoID identity still requires explicit reconciliation to the ENCODE reference files. The audit output was written locally to `results/encode_c19orf43_six_bin_structural_audit.json`; raw TSVs and local derived results are not committed.
+
+**Intake status:** acquisition/checksum verification and six-fraction structural matching are complete. A matched guide-by-fraction data structure is now feasible. Quantitative reconstruction remains blocked pending exact 17-column schema/field-5 lineage, OligoID reconciliation, exact sorter parameters, and the upstream normalization and fraction-combination procedure. Preserve PCR replicates within biological replicates; do not treat the eight files per fraction as eight independent biological replicates.
