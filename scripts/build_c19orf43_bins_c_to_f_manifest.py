@@ -15,6 +15,9 @@ def get(path):
     with urlopen(req, timeout=60) as response:
         return json.loads(response.read())
 
+def aliases_for(file_record):
+    return " | ".join(file_record.get("aliases", []))
+
 records = []
 for fraction, accession in BINS.items():
     experiment = get(
@@ -74,9 +77,6 @@ for fraction, accession in BINS.items():
     if observed != expected:
         raise RuntimeError(f"Bin {fraction}: unexpected replicate layout {observed}")
     print(f"Bin {fraction}: 8 TSVs; replicate layout verified.")
-
-def aliases_for(file_record):
-    return " | ".join(file_record.get("aliases", []))
 
 manifest = {
     "manifest_version": "1.0.0",
