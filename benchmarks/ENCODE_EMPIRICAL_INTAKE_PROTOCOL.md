@@ -89,3 +89,10 @@ A user-run query of the ENCODE functional-characterization series `ENCSR101JKC` 
 For each of the six experiments, the returned individual file records include eight released guide-quantification TSVs (hg19): biological replicates 1 and 2, each with PCR replicates 1–4. Thus the complete metadata inventory is 48 processed guide-quantification files across six fractions. The C–F records are now confirmed as belonging to the same C19orf43/K562 Flow-FISH series; they are no longer merely speculative candidates.
 
 This establishes metadata coverage, not local acquisition. Only A and B were previously downloaded and checksum-verified. C–F still require retrieval and local MD5/byte-size verification before analysis. The sort-parameter file and exact mapping of the 17-column quantification schema remain unresolved. Do not fit the upstream MLE until the full six-bin count matrix and matching sort parameters are available.
+
+
+## Complete six-bin local acquisition verified (2026-12-26)
+
+The C–F manifest builder validated eight released hg19 guide-quantification TSVs per fraction (two biological replicates × four PCR replicates). All 32 were downloaded. A separate local verification recomputed file sizes and MD5 checksums for every C–F manifest entry and returned **32 entries, 32 verified, zero problems**. Combined with the previously verified A–B files, the complete A–F set of 48 processed guide-quantification TSVs is now locally acquired and checksum-verified.
+
+This closes the data-acquisition gate, not the analysis gate. Preserve the raw files unchanged and excluded from Git. Before quantitative reconstruction, still obtain the matching sort-parameter file and establish the exact 17-column schema and field-5 lineage; then reproduce the upstream per-biological-replicate PCR aggregation and MLE inputs.
