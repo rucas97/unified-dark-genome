@@ -170,16 +170,22 @@
     "analysis_record": "https://www.encodeproject.org/analyses/ENCAN068EET/",
     "related_series": "ENCSR101JKC",
     "inventory_basis": "User-retrieved related functional-characterization series JSON; accession and alias mapping copied from the reported inventory.",
-    "download_status": "not_started",
+    "download_status": "downloaded_and_locally_checksum_verified",
     "notes": [
       "This is the binA counterpart to binB experiment ENCSR650GUQ. The two experiments are related through functional-characterization series ENCSR101JKC.",
       "The eight guide-quantification accessions are grouped by alias into two biological replicates with four PCR/technical replicates each.",
       "Individual file metadata, released/superseded status, checksums, and byte sizes must be fetched and verified before download.",
       "Do not treat PCR replicates as independent biological replicates.",
       "Keep binA and binB as separate sorted fractions until the assay's bin definitions and normalization procedure are explicitly confirmed from the pipeline documentation.",
-      "All eight binA file records were individually retrieved from ENCODE on 2026-12-26. Every file is released, TSV, guide quantifications, hg19; biological and technical replicate fields match the aliases. MD5 and exact byte size are recorded per file."
+      "All eight binA file records were individually retrieved from ENCODE on 2026-12-26. Every file is released, TSV, guide quantifications, hg19; biological and technical replicate fields match the aliases. MD5 and exact byte size are recorded per file.",
+      "All eight binA files were downloaded locally on 2026-12-26 using scripts/download_encode_manifest.py. The downloader reported verified=true for every accession after validating exact MD5 and byte size. Raw files remain local and are not committed to Git."
     ],
-    "metadata_verification": "all eight individual ENCODE file records verified released; hg19; guide quantifications; MD5 and byte size recorded on 2026-12-26"
+    "metadata_verification": "all eight individual ENCODE file records verified released; hg19; guide quantifications; MD5 and byte size recorded on 2026-12-26",
+    "local_verification": {
+      "verified_on": "2026-12-26",
+      "method": "scripts/download_encode_manifest.py",
+      "verification": "All eight files reported verified=true after MD5 and exact byte-size checks."
+    }
   },
   "analysis_readiness": {
     "metadata_only": true,
