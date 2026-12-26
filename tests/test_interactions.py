@@ -37,3 +37,16 @@ def test_grid_size_and_invalid_parameters():
     assert len(result["results"]) == 4
     with pytest.raises(ValueError):
         simulate_pairwise_perturbations(replicates_per_arm=1)
+
+from unified_dark_genome.benchmarks.interactions import benjamini_hochberg
+
+
+def test_bh_q_values_and_rejections():
+    result = benjamini_hochberg(np.array([0.001, 0.01, 0.03, 0.8]), alpha=0.05)
+    assert result["rejected"].tolist() == [True, True, True, False]
+    assert result["q_values"] == pytest.approx([0.004, 0.02, 0.04, 0.8])
+
+
+def test_bh_rejects_invalid_p_values():
+    with pytest.raises(ValueError):
+        benjamini_hochberg(np.array([0.1, 1.2]))
