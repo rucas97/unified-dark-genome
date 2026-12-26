@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -33,13 +34,36 @@ def load_manifest_records():
             )
         manifest = json.loads(path.read_text(encoding="utf-8"))
         for item in manifest.get("data_files", []):
-            fraction = item.get("fraction") or (
-                manifest.get("experiment", {}).get("bin")
-                if label in ("A", "B") else None
+            # Prefer explicit per-file metadata, then experiment-level metadata.
+            # Some ENCODE analysis manifests (notably ENCAN591FIN / bin B)
+            # omit the experiment-level bin and per-file fraction. In that case,
+            # accept only the exact, documented alias patterns used by this
+            # dataset; never infer a fraction from file order or accession.
+            explicit_fraction = item.get("fraction")
+            experiment_fraction = manifest.get("experiment", {}).get("bin")
+            alias = item.get("alias", "")
+            alias_matches = re.findall(
+                r"(?:^|-)bin([A-F])(?:-|_)", alias
+            ) + re.findall(
+                r"^C19orf43-\\d+-([A-F])-\\d+\\.guide_level_per_rep\\.tsv$",
+                alias,
             )
-            if not fraction:
-                # The C-F manifest stores fraction on each file record.
-                raise ValueError(f"No fraction metadata for {item.get('accession')}")
+            alias_fractions = set(alias_matches)
+            if len(alias_fractions) > 1:
+                raise ValueError(
+                    f"Conflicting alias fraction metadata for {item.get('accession')}: {alias}"
+                )
+            alias_fraction = next(iter(alias_fractions), None)
+            candidates = {
+                str(x) for x in
+                (explicit_fraction, experiment_fraction, alias_fraction) if x
+            }
+            if len(candidates) != 1:
+                raise ValueError(
+                    f"Missing or conflicting fraction metadata for "
+                    f"{item.get('accession')}: {sorted(candidates)}; alias={alias!r}"
+                )
+            fraction = candidates.pop()
             records.append({
                 "fraction": str(fraction),
                 "accession": item["accession"],
