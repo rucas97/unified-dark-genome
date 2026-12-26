@@ -24,16 +24,15 @@ def binary_ranking_metrics(labels: np.ndarray, scores: np.ndarray) -> dict[str, 
     sorted_y = y[order]
     tp = np.cumsum(sorted_y)
     fp = np.cumsum(~sorted_y)
-    # Group tied scores so metric values do not depend on arbitrary tie order.
-    _, first, counts = np.unique(s[order], return_index=True, return_counts=True)
-    last = first + counts - 1
-    tp_g, fp_g = tp[last], fp[last]
-    tpr = np.concatenate(([0.0], tp_g / positives))
-    fpr = np.concatenate(([0.0], fp_g / negatives))
-    auroc = float(np.trapezoid(tpr, fpr))
+    # End each tied-score block together; tie order cannot change the metric.
+    group_ends = np.r_[np.flatnonzero(np.diff(s[order]) != 0), len(s) - 1]
+    tp_g, fp_g = tp[group_ends], fp[group_ends]
+    tpr = np.r_[0.0, tp_g / positives]
+    fpr = np.r_[0.0, fp_g / negatives]
+    auroc = float(np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2.0))
     precision = tp_g / np.maximum(tp_g + fp_g, 1)
     recall = tp_g / positives
-    previous_recall = np.concatenate(([0.0], recall[:-1]))
+    previous_recall = np.r_[0.0, recall[:-1]]
     average_precision = float(np.sum((recall - previous_recall) * precision))
     return {"auroc": auroc, "average_precision": average_precision}
 
@@ -53,16 +52,12 @@ def evaluate_seed(seed: int, *, n_nodes: int = 24, n_contexts: int = 3,
     errors = np.abs(estimate[true_edges] - world.weights[true_edges])
     signs = np.sign(estimate[true_edges]) == np.sign(world.weights[true_edges])
     return {
-        "seed": seed,
-        **ranking,
+        "seed": seed, **ranking,
         "edge_weight_mae": float(errors.mean()) if errors.size else float("nan"),
         "edge_sign_accuracy": float(signs.mean()) if signs.size else float("nan"),
-        "n_true_edges": int(true_edges.sum()),
-        "n_nodes": n_nodes,
-        "n_contexts": n_contexts,
-        "n_steps": n_steps,
-        "observation_noise": observation_noise,
-        "ridge": ridge,
+        "n_true_edges": int(true_edges.sum()), "n_nodes": n_nodes,
+        "n_contexts": n_contexts, "n_steps": n_steps,
+        "observation_noise": observation_noise, "ridge": ridge,
     }
 
 
@@ -76,11 +71,15 @@ def run_experiment(*, seeds: tuple[int, ...] = tuple(range(20)),
     summary = {}
     for name in metric_names:
         values = np.asarray([row[name] for row in rows], dtype=float)
-        summary[name] = {
-            "mean": float(np.nanmean(values)),
-            "sd": float(np.nanstd(values, ddof=1)) if np.isfinite(values).sum() > 1 else 0.0,
-            "n": int(np.isfinite(values).sum()),
-        }
+        finite = values[np.isfinite(values)]
+        if finite.size == 0:
+            summary[name] = {"mean": None, "sd": None, "n": 0}
+        else:
+            summary[name] = {
+                "mean": float(finite.mean()),
+                "sd": float(finite.std(ddof=1)) if finite.size > 1 else 0.0,
+                "n": int(finite.size),
+            }
     result = {"experiment": "synthetic_network_recovery_v0", "n_replicates": len(rows),
               "summary": summary, "replicates": rows}
     if output:
@@ -93,4 +92,4 @@ def run_experiment(*, seeds: tuple[int, ...] = tuple(range(20)),
 
 if __name__ == "__main__":
     result = run_experiment(output="results/synthetic_recovery_v0.json")
-    print(json.dumps(result["summary"], indent=2, allow_nan=True))
+    print(json.dumps(result["summary"], indent=2, allow_nan=False))
