@@ -1,8 +1,8 @@
 """Inspect ENCODE experiment metadata and enumerate candidate files.
 
 This script intentionally performs metadata inspection only. It does not download
-large files or silently select a preferred output. Review file metadata and audits
-before updating a project manifest or downloading any data.
+large data files or silently select a preferred output. Review file metadata and
+audits before updating a project manifest or downloading data.
 """
 from __future__ import annotations
 
@@ -10,26 +10,48 @@ import argparse
 import json
 import sys
 from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+
+
+BASE_URL = "https://www.encodeproject.org"
+
+
+def fetch_json(url: str) -> dict:
+    request = Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "unified-dark-genome/0.1",
+        },
+    )
+    try:
+        with urlopen(request, timeout=45) as response:
+            return json.load(response)
+    except (HTTPError, URLError, TimeoutError) as exc:
+        raise RuntimeError(f"ENCODE metadata request failed for {url}: {exc}") from exc
 
 
 def fetch_experiment(accession: str) -> dict:
     if not accession.startswith("ENCSR"):
         raise ValueError("Expected an ENCODE experiment accession (ENCSR...)")
-    url = f"https://www.encodeproject.org/experiments/{accession}/?format=json"
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": "unified-dark-genome/0.1"})
-    try:
-        with urlopen(request, timeout=45) as response:
-            payload = json.load(response)
-    except (HTTPError, URLError, TimeoutError) as exc:
-        raise RuntimeError(f"ENCODE metadata request failed: {exc}") from exc
-    return payload
+    url = f"{BASE_URL}/experiments/{accession}/?format=json&frame=embedded"
+    return fetch_json(url)
+
+
+def _resolve_file(item: object) -> dict | None:
+    if isinstance(item, dict):
+        return item
+    if isinstance(item, str) and item.startswith("/files/"):
+        return fetch_json(urljoin(BASE_URL, item + "?format=json&frame=embedded"))
+    return None
 
 
 def summarize(payload: dict) -> dict:
     files = []
-    for item in payload.get("files", []):
-        if isinstance(item, str):
+    for raw_item in payload.get("files", []):
+        item = _resolve_file(raw_item)
+        if item is None:
             continue
         files.append({
             "accession": item.get("accession"),
