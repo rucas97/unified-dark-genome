@@ -217,3 +217,21 @@ This establishes the canonical identity path: quantification field 14 `GuideSequ
 **Field 15 remains unresolved:** it exactly equals field 14 for 11,339 rows per file and differs for 274 rows per file. Preserve field 15 as a separate raw field; do not substitute it for field 14 or normalize the mismatches without source-schema evidence.
 
 The audit writes `results/encode_c19orf43_canonical_guide_crosswalk.json` locally. Raw TSVs and derived result JSON are not committed. This establishes guide identity and target linkage only; field-5 semantics, sort parameters, fraction normalization, expression effects, and MLE readiness remain unresolved.
+
+
+## Field-14 / field-15 sequence relationship resolved structurally (2026-12-26)
+
+A user-run diagnostic classified every field-14/field-15 discrepancy across all 48 A–F quantification files. The result is exact and reproducible:
+
+- Each file has 274 mismatches and 11,339 exact field-14/field-15 matches.
+- There are exactly 274 distinct mismatched sequence pairs across the complete dataset.
+- Every one of those 274 pairs recurs in all 48 files (13,152 mismatch observations total).
+- In every mismatch, field 15 is field 14 with exactly one additional leading uppercase G; no other relationship class was observed.
+- Of the 274 distinct pairs, 131 have lengths 20 nt in field 14 and 21 nt in field 15; the remaining 143 have lengths 21 nt and 22 nt, respectively.
+- No mismatched pair was a reverse complement, complement, substitution-only, or terminal-base deletion/addition other than the single leading-G addition.
+
+This resolves the structural nature of the discrepancy: field 15 is a leading-G-prefixed representation of field 14 for this 274-guide subset, while the other 11,339 rows have identical values in both fields. The same sequence-pair pattern across all 48 files argues against file-specific corruption or independent measurement noise.
+
+**Interpretation boundary:** a leading G is compatible with a guide-design / expression-cassette sequence representation, but this pattern alone does not prove the exact field label, construct convention, or upstream transformation. Do not rename field 15, trim it, or infer its biological role until the exact 17-column schema or generation code maps the field. Preserve both original fields verbatim.
+
+The canonical identity join remains quantification field 14 → ENCFF287WXB GuideSequence → OligoID → ENCFF647EBF target. Field 15 is not a replacement join key. This sequence audit does not change the outstanding gates for field-5 provenance, sorter parameters, or quantitative reconstruction.
