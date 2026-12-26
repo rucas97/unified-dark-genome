@@ -106,3 +106,24 @@ The missing-value pattern is reproducible within biological replicate: binA repl
 
 **Interpretation update:** the combined structural, PCR-consistency, and numerical evidence now supports the working hypothesis that field 5 is a per-library guide-level count-like measurement. The exact semantic label remains provisional. Do not yet aggregate PCRs, infer expression effects, or treat the values as confirmed raw read counts. The upstream workflow's documented PCR aggregation behavior must be reconciled with the actual 17-column file-generation path before analysis.
 
+
+
+## Upstream pipeline aggregation and model dependencies (2026-12-26)
+
+Inspection of the public EngreitzLab `crispri-flowfish` source adds an important constraint to the analysis plan:
+
+- The README states that PCR-replicate counts for a given biological-replicate key are summed at the biological-replicate level; MLE estimates are then performed at that biological-replicate level.
+- `workflow/rules/make_count_tables.smk` reads per-library `{SampleID}.count.txt` files as a numeric `count` plus `OligoID`, merges libraries by OligoID, fills absent library/guide combinations with zero in that intermediate count table, and sums counts by Flow-FISH bin. It also emits bin frequencies.
+- The same source defines a flat per-library table with `count`, `OligoID`, and `SampleID`.
+- `workflow/rules/estimate_effect_sizes.smk` supplies biological-replicate-level bin-count tables, the guide design, and a sort-parameter file to `estimate_effect_sizes.R`. The sort-parameter file is therefore a required input to the MLE rule.
+- The README describes the raw effects as a weighted-average estimate plus MLE estimates (logMean/logSD), and the later real-space conversion normalizes to negative controls.
+
+Sources inspected:
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/README.md
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/rules/make_count_tables.smk
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/rules/estimate_effect_sizes.smk
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/scripts/convert_to_real_space.py
+
+This source confirms the pipeline's intended PCR aggregation and model inputs, but does not by itself prove which of the 17 submitted TSV columns corresponds to the upstream per-library `count` field. The count-like interpretation of field 5 remains a strong working hypothesis based on its integer-valued, library-specific behavior and the guide-quantification context; positional mapping to the upstream count field still needs direct lineage/schema confirmation.
+
+**Analysis gate:** do not average PCR files. If field 5 is verified as the per-library guide count, reproduce the documented sum within each biological replicate and Flow-FISH bin, preserving OligoID/guide identity and explicit missingness semantics. Before estimating expression effects, retrieve and validate all relevant sorted-bin files and the exact sort-parameter file used for this screen.
