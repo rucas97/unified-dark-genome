@@ -125,3 +125,14 @@ A cross-file diagnostic of all 48 A–F guide-quantification TSVs resolved the p
 This is a consistent sequence-representation difference, not evidence of file corruption. It is compatible with a leading-G-prefixed guide representation, but the exact field label and construct/pipeline semantics are not established by sequence comparison alone. Preserve both fields verbatim. Continue to use field 14 as the canonical join key because it is the field that matches the ENCODE guide-reference GuideSequence exactly across all 48 files; do not trim, rewrite, or substitute field 15.
 
 This resolves the structural discrepancy but does not resolve the complete 17-column schema or field-5 lineage, and does not authorize PCR aggregation, expression-effect calculation, or MLE fitting.
+
+
+## ENCODE guide-quantification field schema identified (2026-12-26)
+
+The 17-column layout is specified in the ENCODE CRISPR working-group format definition (`https://github.com/oh-jinwoo94/ENCODE/blob/main/guide_quant_format.txt`). The positional mapping is: 1–3 PAM chromosome/start/end; 4 unique guide name; 5 `SeqCounts` (sequencing counts for the guide in the collected population); 6 perturbation-target strand; 7 perturbation-target ID; 8–13 measured-gene TSS and gene identity; 14 `guideSpacerSeq` (protospacer); 15 `guideSeq` (synthesized guide sequence, with an optional 5-prime G only if included in synthesis design); 16 `guideType`; 17 `Notes`.
+
+This confirms field 5 as the per-library guide sequencing-count field, rather than a guide-design score. It also explains the field-14/field-15 pattern: field 14 is the protospacer and matches the ENCODE guide reference's `GuideSequence`; field 15 is the synthesized guide representation. The 274 leading-G additions across all files are consistent with the documented optional synthesis G, while 11,339 guides have identical strings in both fields.
+
+**Outstanding exception:** the format defines `SeqCounts` as an unsigned integer, but 35 targeting rows in each of the four binA biological-replicate-2 PCR files and 61 targeting rows in each of the four binB biological-replicate-2 PCR files have blank field 5. Preserve those blanks as missing and investigate their provenance; do not convert them to zero without evidence. The official schema and upstream workflow aggregation rule now identify what field 5 represents, but the blank-value anomaly still blocks a validated PCR-summed count matrix.
+
+Sources: ENCODE guide format and validator (`https://github.com/oh-jinwoo94/ENCODE`); ENCODE-DCC validator integration (`https://github.com/ENCODE-DCC/checkfiles/blob/master/checkfiles.py`); Yao et al. 2024 (`https://doi.org/10.1038/s41592-024-02216-7`); EngreitzLab Flow-FISH workflow (`https://github.com/EngreitzLab/crispri-flowfish`).
