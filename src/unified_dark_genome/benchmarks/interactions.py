@@ -11,6 +11,30 @@ from pathlib import Path
 import numpy as np\nfrom scipy.stats import norm
 
 
+def benjamini_hochberg(p_values: np.ndarray, *, alpha: float = 0.05) -> dict:
+    """Benjamini-Hochberg step-up procedure with stable tie handling."""
+    p = np.asarray(p_values, dtype=float).ravel()
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be in (0, 1)")
+    if not np.isfinite(p).all() or np.any((p < 0) | (p > 1)):
+        raise ValueError("p_values must be finite and in [0, 1]")
+    m = p.size
+    if m == 0:
+        return {"rejected": np.zeros(0, dtype=bool), "q_values": np.zeros(0)}
+    order = np.argsort(p, kind="mergesort")
+    ranked = p[order]
+    thresholds = alpha * np.arange(1, m + 1) / m
+    passing = np.flatnonzero(ranked <= thresholds)
+    rejected = np.zeros(m, dtype=bool)
+    if passing.size:
+        rejected[order[:passing[-1] + 1]] = True
+    adjusted = ranked * m / np.arange(1, m + 1)
+    q_sorted = np.minimum.accumulate(adjusted[::-1])[::-1]
+    q_values = np.empty(m, dtype=float)
+    q_values[order] = np.minimum(q_sorted, 1.0)
+    return {"rejected": rejected, "q_values": q_values}
+
+
 def simulate_pairwise_perturbations(*, n_modules: int = 200,
                                     replicates_per_arm: int = 12,
                                     interaction_fraction: float = 0.25,
@@ -107,27 +131,3 @@ def run_interaction_grid(*, seeds: tuple[int, ...] = tuple(range(20)),
 if __name__ == "__main__":
     result = run_interaction_grid(output="results/pairwise_interaction_v0.json")
     print(json.dumps({"n_replicates": len(result["results"])}, indent=2))
-
-
-def benjamini_hochberg(p_values: np.ndarray, *, alpha: float = 0.05) -> dict:
-    """Benjamini-Hochberg step-up procedure with stable tie handling."""
-    p = np.asarray(p_values, dtype=float).ravel()
-    if not 0 < alpha < 1:
-        raise ValueError("alpha must be in (0, 1)")
-    if not np.isfinite(p).all() or np.any((p < 0) | (p > 1)):
-        raise ValueError("p_values must be finite and in [0, 1]")
-    m = p.size
-    if m == 0:
-        return {"rejected": np.zeros(0, dtype=bool), "q_values": np.zeros(0)}
-    order = np.argsort(p, kind="mergesort")
-    ranked = p[order]
-    thresholds = alpha * np.arange(1, m + 1) / m
-    passing = np.flatnonzero(ranked <= thresholds)
-    rejected = np.zeros(m, dtype=bool)
-    if passing.size:
-        rejected[order[:passing[-1] + 1]] = True
-    adjusted = ranked * m / np.arange(1, m + 1)
-    q_sorted = np.minimum.accumulate(adjusted[::-1])[::-1]
-    q_values = np.empty(m, dtype=float)
-    q_values[order] = np.minimum(q_sorted, 1.0)
-    return {"rejected": rejected, "q_values": q_values}
