@@ -209,14 +209,14 @@
     "experiment_record": "https://www.encodeproject.org/functional-characterization-experiments/ENCSR650GUQ/",
     "metadata_endpoint": "https://www.encodeproject.org/experiments/ENCSR650GUQ/?format=json&frame=embedded",
     "file_inventory_status": "eight released guide-quantification TSVs identified in ENCODE analysis record",
-    "download_status": "not_started",
+    "download_status": "downloaded_and_locally_checksum_verified",
     "notes": [
       "Eight released guide-quantification TSVs are listed in the linked ENCODE analysis record. Their per-file biological and technical replicate fields have been captured from the record.",
       "Files are technical PCR replicates nested within two biological replicates; analyses must not treat the eight files as eight independent biological replicates.",
       "md5sum values are the ENCODE hex checksums. Base64 cloud metadata checksums are retained separately for cross-checking.",
-      "No quantitative values have been downloaded or analyzed yet.",
+      "All eight binB guide-quantification TSVs and both reference TSVs were downloaded locally and passed ENCODE-declared MD5 and exact byte-size verification; field-level diagnostics were subsequently run across the eight binB files.",
       "ENCFF287WXB is a five-column guide reference with observed columns chr, start, end, GuideSequence, OligoID; ENCFF647EBF is a two-column OligoID-to-target mapping. Both were downloaded locally and passed the ENCODE-declared MD5 and file-size checks.",
-      "The EngreitzLab crispri-flowfish README documents the guide-design field 'score' as not used by that pipeline. The blank fifth field observed in guide-quantification TSVs is consistent with this design-score field; retain missing values as missing and do not impute zero. Exact positional mapping in the merged 17-column TSV remains subject to schema confirmation."
+      "The guide-design reference contains a score column documented as unused by the pipeline. Do not infer that this is the meaning of field 5 in the 17-column quantification TSV. Across all 16 binA/binB files, field 5 is nonnegative integer-valued and varies by PCR library for each guide key with complete values; it is provisionally count-like, but exact mapping to the upstream per-library count field remains unconfirmed. Preserve missing values and do not aggregate until the output-generation lineage is established."
     ],
     "reference_download_status": "two ENCODE reference TSVs downloaded and MD5/size verified locally on 2026-12-26"
   },
@@ -224,12 +224,11 @@
     "metadata_only": true,
     "ready_for_quantitative_analysis": false,
     "blocking_requirements": [
-      "Inspect TSV headers and confirm guide-level effect-size, uncertainty, and count columns",
-      "Run the ENCODE metadata inspector and reconcile the complete file inventory",
-      "Retrieve and inspect file headers and README/schema metadata",
-      "Verify coordinate conventions and guide-to-element mapping from the reference elements file",
-      "Recompute and verify file checksums after download",
-      "Determine independent training, tuning, and held-out partitions before model fitting"
+      "Confirm exact 17-column TSV field mapping and trace the count-like field to the upstream per-library count-generation step",
+      "Retrieve and verify the complete C19orf43 sorted-bin inventory (including whether bins C-F belong to this exact experiment)",
+      "Locate the exact Flow-FISH sort-parameter file required by the MLE rule",
+      "Reconcile guide rows to canonical OligoID and target mapping",
+      "Reproduce documented PCR aggregation and per-bin normalization only after field semantics are confirmed"
     ]
   },
   "provenance": {
