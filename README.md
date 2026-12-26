@@ -22,7 +22,7 @@ Some regulatory influence is context-dependent and distributed across interactin
 - A stable linear-network benchmark that decomposes direct and indirect perturbation propagation paths when the ground-truth network is known.
 - A two-element response-pattern benchmark for additive, redundant, cooperative, and antagonistic synthetic modules, with confusion matrices and replication/noise stress tests.
 - An integrated context-dependent network stress test combining indirect paths, context-specific edge modulation, nonlinear mediator dynamics, pairwise perturbation terms, assay noise, and missing observations.
-- An ENCODE empirical-data intake layer: a versioned manifest for the K562 MYC CRISPRi HCR-FlowFISH pilot, a manifest schema, and a metadata-only ENCODE API inspector.
+- An ENCODE empirical-data intake layer: a manifest for the file-backed K562 C19orf43 CRISPRi Flow-FISH pilot (ENCSR650GUQ / ENCAN591FIN), a manifest schema, and an API inspector that follows linked analyses to retrieve processed-file metadata.
 - Automated tests covering reproducibility, validation failures, known-truth recovery, FDR behavior, path decomposition, mechanism-pattern classification, integrated perturbation stress tests, and ENCODE metadata parsing.
 
 The simulators are controlled mathematical testbeds, not mechanistic models of chromatin biology. In particular, a non-additive four-arm contrast does not by itself establish cooperation, redundancy, or antagonism in a biological system. The baseline estimators are deliberately transparent starting points, not the proposed final model. Empirical validation and comparisons with strong external baselines remain outstanding.
@@ -44,7 +44,7 @@ The simulators are controlled mathematical testbeds, not mechanistic models of c
 2. **Formal model:** specify context-dependent latent dynamics and observation models.
 3. **Synthetic benchmark:** generate regulatory systems with known ground truth.
 4. **Identifiability and calibration:** test parameter recovery, uncertainty, and failure modes.
-5. **External validation:** evaluate public annotations and independent perturbation screens. The first empirical intake candidate is ENCSR580ZYW; quantitative analysis is blocked until file inventory, checksums, schemas, replicate provenance, and coordinate conventions are verified.
+5. **External validation:** evaluate public annotations and independent perturbation screens. The first empirical intake candidate is ENCSR650GUQ; quantitative analysis is blocked until the ENCODE API inventory, file schemas, checksums, replicate provenance, and coordinate conventions are verified. ENCSR580ZYW remains a secondary candidate.
 6. **Discovery:** only after validation, characterize high-confidence annotation-discordant candidates.
 
 ## Repository map
