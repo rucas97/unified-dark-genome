@@ -25,7 +25,7 @@
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep1_guide_quant",
       "biological_replicates": [
         1
@@ -34,16 +34,16 @@
         "1_1"
       ],
       "href": "/files/ENCFF409JKF/@@download/ENCFF409JKF.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "69fab2c5d514a9175de42bf2865a61da",
+      "file_size": 2308202
     },
     {
       "accession": "ENCFF578SHH",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep2_guide_quant",
       "biological_replicates": [
         1
@@ -52,16 +52,16 @@
         "1_2"
       ],
       "href": "/files/ENCFF578SHH/@@download/ENCFF578SHH.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "f1921f020c7f87c5b5381698103036c5",
+      "file_size": 2307452
     },
     {
       "accession": "ENCFF026QAO",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep3_guide_quant",
       "biological_replicates": [
         1
@@ -70,16 +70,16 @@
         "1_3"
       ],
       "href": "/files/ENCFF026QAO/@@download/ENCFF026QAO.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "77991d87678a2d9a703b459699fa0661",
+      "file_size": 2307165
     },
     {
       "accession": "ENCFF116UUT",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep4_guide_quant",
       "biological_replicates": [
         1
@@ -88,16 +88,16 @@
         "1_4"
       ],
       "href": "/files/ENCFF116UUT/@@download/ENCFF116UUT.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "0d63276a137cbb56734f442ee91264db",
+      "file_size": 2307577
     },
     {
       "accession": "ENCFF386PMA",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep1_guide_quant",
       "biological_replicates": [
         2
@@ -106,16 +106,16 @@
         "2_1"
       ],
       "href": "/files/ENCFF386PMA/@@download/ENCFF386PMA.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "554b5473c184357ff10156796b5f4f3a",
+      "file_size": 2305501
     },
     {
       "accession": "ENCFF675XRK",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep2_guide_quant",
       "biological_replicates": [
         2
@@ -124,16 +124,16 @@
         "2_2"
       ],
       "href": "/files/ENCFF675XRK/@@download/ENCFF675XRK.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "2223b01f1e6faffc892eb3e5e3395938",
+      "file_size": 2305647
     },
     {
       "accession": "ENCFF505OUX",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep3_guide_quant",
       "biological_replicates": [
         2
@@ -142,16 +142,16 @@
         "2_3"
       ],
       "href": "/files/ENCFF505OUX/@@download/ENCFF505OUX.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "b6541a8cd7a0e3460e972eeeac62419d",
+      "file_size": 2307565
     },
     {
       "accession": "ENCFF288ZDV",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "status": "released",
       "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep4_guide_quant",
       "biological_replicates": [
         2
@@ -160,9 +160,9 @@
         "2_4"
       ],
       "href": "/files/ENCFF288ZDV/@@download/ENCFF288ZDV.tsv",
-      "metadata_verification": "pending",
-      "md5sum": null,
-      "file_size": null
+      "metadata_verification": "verified_from_individual_ENCODE_file_endpoint_2026-12-26",
+      "md5sum": "8b912f5f3cabaaf7a76e60c28b8f2d20",
+      "file_size": 2307806
     }
   ],
   "acquisition": {
@@ -176,14 +176,15 @@
       "The eight guide-quantification accessions are grouped by alias into two biological replicates with four PCR/technical replicates each.",
       "Individual file metadata, released/superseded status, checksums, and byte sizes must be fetched and verified before download.",
       "Do not treat PCR replicates as independent biological replicates.",
-      "Keep binA and binB as separate sorted fractions until the assay's bin definitions and normalization procedure are explicitly confirmed from the pipeline documentation."
-    ]
+      "Keep binA and binB as separate sorted fractions until the assay's bin definitions and normalization procedure are explicitly confirmed from the pipeline documentation.",
+      "All eight binA file records were individually retrieved from ENCODE on 2026-12-26. Every file is released, TSV, guide quantifications, hg19; biological and technical replicate fields match the aliases. MD5 and exact byte size are recorded per file."
+    ],
+    "metadata_verification": "all eight individual ENCODE file records verified released; hg19; guide quantifications; MD5 and byte size recorded on 2026-12-26"
   },
   "analysis_readiness": {
     "metadata_only": true,
     "ready_for_quantitative_analysis": false,
     "blocking_requirements": [
-      "Fetch individual ENCODE file metadata and verify status, assembly, output type, MD5, and byte size",
       "Confirm exact binA/binB sort-bin semantics and how the pipeline combines fractions",
       "Confirm matching guide sets and OligoID mapping across bins",
       "Inspect full headerless TSV schema and reproduce the pipeline's normalization/effect-size calculation",
