@@ -64,9 +64,8 @@ def simulate_integrated_world(
                                     (output, mediator_b)):
             if rng.random() < context_specific_fraction:
                 weights[c, target, source_node] *= rng.uniform(0.25, 1.25)
-        # A weak cross-path creates an additional indirect route in some contexts.
-        if rng.random() < context_specific_fraction:
-            weights[c, mediator_a, source_b] = rng.uniform(0.05, 0.20)
+        # Context dependence changes the strength of the two indirect paths;
+        # the paths remain separate so the injected pairwise term is identifiable.
 
     pair_term = {
         "additive": 0.0,
@@ -89,8 +88,19 @@ def simulate_integrated_world(
                     drive[source_a] = perturb_a
                     drive[source_b] = perturb_b
                     drive[output] = pair_term * perturb_a * perturb_b
-                    state = np.tanh(0.35 * state + weights[context] @ state
-                                    + drive + innovation)
+                    previous_output = state[output]
+                    updated = np.tanh(
+                        0.35 * state + weights[context] @ state + drive + innovation
+                    )
+                    # Linear readout keeps the known pairwise contrast separable
+                    # from saturation in the upstream mediator states.
+                    updated[output] = (
+                        0.35 * previous_output
+                        + weights[context, output] @ updated
+                        + pair_term * perturb_a * perturb_b
+                        + innovation[output]
+                    )
+                    state = updated
                     latent[arm_index, context, replicate, step] = state
                     observations[arm_index, context, replicate, step] = (
                         state + rng.normal(0, observation_noise, n_nodes)
