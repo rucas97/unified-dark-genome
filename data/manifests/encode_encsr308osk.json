@@ -1,0 +1,197 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_id": "ENCODE_ENCSR308OSK_C19orf43_binA",
+  "title": "K562 C19orf43 CRISPRi Flow-FISH binA guide quantifications",
+  "provider": "ENCODE Consortium",
+  "accession": "ENCSR308OSK",
+  "analysis_accession": "ENCAN068EET",
+  "related_binB_experiment": "ENCSR650GUQ",
+  "related_binB_analysis": "ENCAN591FIN",
+  "experiment": {
+    "assay": "Flow-FISH CRISPR screen",
+    "biosample": "Homo sapiens K562",
+    "target_gene": "C19orf43",
+    "perturbation": "CRISPRi",
+    "output_type": "guide quantifications",
+    "genome_assembly": "hg19",
+    "lab": "Jesse Engreitz, Stanford",
+    "biological_replicates_reported": 2,
+    "technical_replicates_per_biological_replicate_reported": 4,
+    "bin": "A"
+  },
+  "data_files": [
+    {
+      "accession": "ENCFF409JKF",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-1-A-1.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_1"
+      ],
+      "href": "/files/ENCFF409JKF/@@download/ENCFF409JKF.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF578SHH",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-1-A-2.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_2"
+      ],
+      "href": "/files/ENCFF578SHH/@@download/ENCFF578SHH.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF026QAO",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-1-A-3.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_3"
+      ],
+      "href": "/files/ENCFF026QAO/@@download/ENCFF026QAO.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF116UUT",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-1-A-4.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_4"
+      ],
+      "href": "/files/ENCFF116UUT/@@download/ENCFF116UUT.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF386PMA",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-2-A-1.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_1"
+      ],
+      "href": "/files/ENCFF386PMA/@@download/ENCFF386PMA.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF675XRK",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-2-A-2.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_2"
+      ],
+      "href": "/files/ENCFF675XRK/@@download/ENCFF675XRK.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF505OUX",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-2-A-3.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_3"
+      ],
+      "href": "/files/ENCFF505OUX/@@download/ENCFF505OUX.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    },
+    {
+      "accession": "ENCFF288ZDV",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "status": "reported released in ENCODE series inventory; verify individual file metadata",
+      "alias": "C19orf43-2-A-4.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_4"
+      ],
+      "href": "/files/ENCFF288ZDV/@@download/ENCFF288ZDV.tsv",
+      "metadata_verification": "pending",
+      "md5sum": null,
+      "file_size": null
+    }
+  ],
+  "acquisition": {
+    "experiment_record": "https://www.encodeproject.org/functional-characterization-experiments/ENCSR308OSK/",
+    "analysis_record": "https://www.encodeproject.org/analyses/ENCAN068EET/",
+    "related_series": "ENCSR101JKC",
+    "inventory_basis": "User-retrieved related functional-characterization series JSON; accession and alias mapping copied from the reported inventory.",
+    "download_status": "not_started",
+    "notes": [
+      "This is the binA counterpart to binB experiment ENCSR650GUQ. The two experiments are related through functional-characterization series ENCSR101JKC.",
+      "The eight guide-quantification accessions are grouped by alias into two biological replicates with four PCR/technical replicates each.",
+      "Individual file metadata, released/superseded status, checksums, and byte sizes must be fetched and verified before download.",
+      "Do not treat PCR replicates as independent biological replicates.",
+      "Keep binA and binB as separate sorted fractions until the assay's bin definitions and normalization procedure are explicitly confirmed from the pipeline documentation."
+    ]
+  },
+  "analysis_readiness": {
+    "metadata_only": true,
+    "ready_for_quantitative_analysis": false,
+    "blocking_requirements": [
+      "Fetch individual ENCODE file metadata and verify status, assembly, output type, MD5, and byte size",
+      "Confirm exact binA/binB sort-bin semantics and how the pipeline combines fractions",
+      "Confirm matching guide sets and OligoID mapping across bins",
+      "Inspect full headerless TSV schema and reproduce the pipeline's normalization/effect-size calculation",
+      "Verify biological and PCR replicate provenance before aggregation"
+    ]
+  },
+  "provenance": {
+    "retrieved_on": "2026-12-26",
+    "source_series": "https://www.encodeproject.org/functional-characterization-series/ENCSR101JKC/"
+  }
+}
