@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the repository and any associated release."
+type: software
+title: "Unified Dark Genome"
+authors:
+  - family-names: Anvaripour
+    given-names: Reza
+repository-code: "https://github.com/rucas97/unified-dark-genome"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-26
