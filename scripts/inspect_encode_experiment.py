@@ -1,9 +1,4 @@
-"""Inspect ENCODE experiment metadata and enumerate candidate files.
-
-This script intentionally performs metadata inspection only. It does not download
-large data files or silently select a preferred output. Review file metadata and
-audits before updating a project manifest or downloading data.
-"""
+"""Inspect ENCODE experiment and linked analysis metadata without downloading data."""
 from __future__ import annotations
 
 import argparse
@@ -13,18 +8,14 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
-
 BASE_URL = "https://www.encodeproject.org"
 
 
 def fetch_json(url: str) -> dict:
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "unified-dark-genome/0.1",
-        },
-    )
+    request = Request(url, headers={
+        "Accept": "application/json",
+        "User-Agent": "unified-dark-genome/0.1",
+    })
     try:
         with urlopen(request, timeout=45) as response:
             return json.load(response)
@@ -32,44 +23,74 @@ def fetch_json(url: str) -> dict:
         raise RuntimeError(f"ENCODE metadata request failed for {url}: {exc}") from exc
 
 
-def fetch_experiment(accession: str) -> dict:
-    if not accession.startswith("ENCSR"):
-        raise ValueError("Expected an ENCODE experiment accession (ENCSR...)")
-    url = f"{BASE_URL}/experiments/{accession}/?format=json&frame=embedded"
-    return fetch_json(url)
-
-
-def _resolve_file(item: object) -> dict | None:
+def _resolve_item(item: object, collection: str) -> dict | None:
     if isinstance(item, dict):
         return item
-    if isinstance(item, str) and item.startswith("/files/"):
+    if isinstance(item, str) and item.startswith(f"/{collection}/"):
         return fetch_json(urljoin(BASE_URL, item + "?format=json&frame=embedded"))
     return None
 
 
+def fetch_experiment(accession: str) -> dict:
+    if not accession.startswith("ENCSR"):
+        raise ValueError("Expected an ENCODE experiment accession (ENCSR...)")
+    payload = fetch_json(f"{BASE_URL}/experiments/{accession}/?format=json&frame=embedded")
+    analyses = []
+    for raw_analysis in payload.get("analyses", []):
+        analysis = _resolve_item(raw_analysis, "analyses")
+        if analysis is not None:
+            analyses.append(analysis)
+    payload["_linked_analysis_records"] = analyses
+    return payload
+
+
 def summarize(payload: dict) -> dict:
-    files = []
-    for raw_item in payload.get("files", []):
-        item = _resolve_file(raw_item)
-        if item is None:
-            continue
-        files.append({
-            "accession": item.get("accession"),
-            "file_format": item.get("file_format"),
-            "output_type": item.get("output_type"),
-            "file_type": item.get("file_type"),
-            "assembly": item.get("assembly"),
-            "status": item.get("status"),
-            "md5sum": item.get("md5sum"),
-            "file_size": item.get("file_size"),
-            "href": item.get("href"),
-            "replicate_accessions": [
-                replicate.get("accession")
-                for replicate in item.get("replicates", [])
-                if isinstance(replicate, dict) and replicate.get("accession")
-            ],
-            "audit": item.get("audit", {}),
-        })
+    files_by_accession: dict[str, dict] = {}
+    analysis_summaries = []
+    sources = [("experiment", payload)]
+    sources.extend(
+        (("analysis", analysis) for analysis in payload.get("_linked_analysis_records", []))
+    )
+
+    for source_type, source in sources:
+        for raw_item in source.get("files", []):
+            item = _resolve_item(raw_item, "files")
+            if item is None or not item.get("accession"):
+                continue
+            accession = item["accession"]
+            files_by_accession[accession] = {
+                "accession": accession,
+                "file_format": item.get("file_format"),
+                "output_type": item.get("output_type"),
+                "output_category": item.get("output_category"),
+                "file_type": item.get("file_type"),
+                "assembly": item.get("assembly", source.get("assembly")),
+                "status": item.get("status"),
+                "md5sum": item.get("md5sum"),
+                "md5sum_base64": item.get("cloud_metadata", {}).get("md5sum_base64"),
+                "file_size": item.get("file_size"),
+                "href": item.get("href"),
+                "aliases": item.get("aliases", []),
+                "biological_replicates": item.get("biological_replicates", []),
+                "technical_replicates": item.get("technical_replicates", []),
+                "replicate": item.get("replicate"),
+                "dataset": item.get("dataset"),
+                "derived_from": item.get("derived_from", []),
+                "superseded_by": item.get("superseded_by", []),
+                "no_file_available": item.get("no_file_available", False),
+                "audit": item.get("audit", {}),
+                "metadata_source": source_type,
+            }
+        if source_type == "analysis":
+            analysis_summaries.append({
+                "accession": source.get("accession"),
+                "assembly": source.get("assembly"),
+                "status": source.get("status"),
+                "title": source.get("title"),
+                "file_count": len(source.get("files", [])),
+            })
+
+    files = sorted(files_by_accession.values(), key=lambda item: item["accession"])
     return {
         "accession": payload.get("accession"),
         "assay_title": payload.get("assay_title"),
@@ -79,15 +100,16 @@ def summarize(payload: dict) -> dict:
         "status": payload.get("status"),
         "date_released": payload.get("date_released"),
         "replicates": payload.get("replicates", []),
+        "linked_analyses": analysis_summaries,
         "files": files,
         "file_count": len(files),
-        "note": "Metadata inventory only; inspect file output_type, assembly, audit, replicate mapping, and schema before analysis.",
+        "note": "Metadata inventory only; inspect output type, assembly, audit, replicate mapping, checksums, and schema before analysis.",
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("accession", nargs="?", default="ENCSR580ZYW")
+    parser.add_argument("accession", nargs="?", default="ENCSR650GUQ")
     args = parser.parse_args()
     try:
         result = summarize(fetch_experiment(args.accession))
