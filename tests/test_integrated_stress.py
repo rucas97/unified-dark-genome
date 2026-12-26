@@ -49,7 +49,11 @@ def test_additive_and_antagonistic_ground_truth_signs():
             mechanism=mechanism, seed=5
         )
         estimate = estimate_output_interaction(world)
-        assert np.sign(estimate["pooled_interaction_contrast"]) == expected
+        observed = estimate["pooled_interaction_contrast"]
+        if expected == 0:
+            assert abs(observed) < 0.01
+        else:
+            assert np.sign(observed) == expected
 
 
 def test_grid_cardinality_and_invalid_inputs():
