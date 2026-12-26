@@ -23,4 +23,4 @@ Under an additive response model its expectation is zero. Positive and negative 
 
 ## Outcomes and caveats
 
-Report precision, recall, specificity, and interaction-sign accuracy. This is a simple statistical power benchmark, not a model of chromatin biophysics. The normal threshold is a nominal per-module test and does not correct for multiple testing; heteroscedasticity/missingness checks remain future work. The simulation assumes all four perturbation arms are measured and randomized without confounding.
+Report precision, recall, specificity, interaction-sign accuracy, and mean BH q-value. This is a simple statistical power benchmark, not a model of chromatin biophysics. The pooled within-arm variance and normal approximation are simplifying assumptions; calibration under heteroscedasticity, non-normal outcomes, missing arms, and correlated modules remains untested. The simulation assumes all four perturbation arms are measured and randomized without confounding.
