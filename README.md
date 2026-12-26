@@ -21,7 +21,8 @@ Some regulatory influence is context-dependent and distributed across interactin
 - A four-arm pairwise perturbation benchmark with Benjamini-Hochberg FDR control for detecting non-additivity.
 - A stable linear-network benchmark that decomposes direct and indirect perturbation propagation paths when the ground-truth network is known.
 - A two-element response-pattern benchmark for additive, redundant, cooperative, and antagonistic synthetic modules, with confusion matrices and replication/noise stress tests.
-- Automated tests covering reproducibility, validation failures, known-truth recovery, FDR behavior, path decomposition, and mechanism-pattern classification.
+- An integrated context-dependent network stress test combining indirect paths, context-specific edge modulation, nonlinear mediator dynamics, pairwise perturbation terms, assay noise, and missing observations.
+- Automated tests covering reproducibility, validation failures, known-truth recovery, FDR behavior, path decomposition, mechanism-pattern classification, and integrated perturbation stress tests.
 
 The simulators are controlled mathematical testbeds, not mechanistic models of chromatin biology. In particular, a non-additive four-arm contrast does not by itself establish cooperation, redundancy, or antagonism in a biological system. The baseline estimators are deliberately transparent starting points, not the proposed final model. Empirical validation and comparisons with strong external baselines remain outstanding.
 
