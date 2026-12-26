@@ -10,7 +10,7 @@ This is a controlled identifiability benchmark, not a mechanistic model of chrom
 
 The five-node network contains two perturbed source nodes, two mediators, and one measured output. Both sources influence the output through indirect paths. A weak context-dependent cross-path is optionally introduced. The four intervention arms are control, A, B, and A+B.
 
-The dynamic system evolves as a leaky nonlinear network with bounded state updates. A known pairwise term at the output encodes additive (zero), cooperative (positive), or antagonistic (negative) ground truth. Context-specific edge modulation and nonlinear saturation are competing sources of apparent non-additivity.
+The two upstream mediator states evolve through leaky tanh dynamics, so saturation can alter their individual response magnitudes. The output is a linear readout of the two separate mediator paths plus a known pairwise term. This design preserves context-dependent indirect paths while keeping the injected pairwise contrast identifiable rather than confounding it with output saturation. The pairwise term encodes additive (zero), cooperative (positive), or antagonistic (negative) ground truth. A future extension should deliberately reintroduce cross-path coupling and nonlinear output saturation as adversarial confounders.
 
 ## Observation process
 
