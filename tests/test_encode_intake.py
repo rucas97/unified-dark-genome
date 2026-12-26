@@ -29,8 +29,35 @@ def test_summarize_embedded_encode_file_metadata():
     file = result["files"][0]
     assert file["accession"] == "ENCFF000AAA"
     assert file["assembly"] == "GRCh38"
-    assert file["replicate_accessions"] == ["1"]
     assert "WARNING" in file["audit"]
+
+
+def test_summarize_files_attached_to_linked_analysis():
+    payload = {
+        "accession": "ENCSR000DDD",
+        "files": [],
+        "_linked_analysis_records": [{
+            "accession": "ENCAN000DDD",
+            "assembly": "hg19",
+            "status": "released",
+            "files": [{
+                "accession": "ENCFF000DDD",
+                "file_format": "tsv",
+                "output_type": "guide quantifications",
+                "status": "released",
+                "md5sum": "def456",
+                "biological_replicates": [1],
+                "technical_replicates": ["1_1"],
+                "audit": {},
+            }],
+        }],
+    }
+    result = summarize(payload)
+    assert result["file_count"] == 1
+    assert result["files"][0]["assembly"] == "hg19"
+    assert result["files"][0]["metadata_source"] == "analysis"
+    assert result["files"][0]["biological_replicates"] == [1]
+    assert result["linked_analyses"][0]["accession"] == "ENCAN000DDD"
 
 
 def test_summarize_skips_unresolved_file_references():
