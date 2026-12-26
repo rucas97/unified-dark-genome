@@ -41,12 +41,10 @@ The related functional-characterization series `ENCSR101JKC` identifies `ENCSR30
 
 | Biological replicate | PCR replicate 1 | PCR replicate 2 | PCR replicate 3 | PCR replicate 4 |
 |---|---|---|---|---|
-| 1 | ENCFF409JKF | ENCFF578SHH | ENCFF026QAO | ENCFF116UUT |
-| 2 | ENCFF386PMA | ENCFF675XRK | ENCFF505OUX | ENCFF288ZDV |
+| 1 | ENCFF409JKF (2,308,202; 69fab2c5d514a9175de42bf2865a61da) | ENCFF578SHH (2,307,452; f1921f020c7f87c5b5381698103036c5) | ENCFF026QAO (2,307,165; 77991d87678a2d9a703b459699fa0661) | ENCFF116UUT (2,307,577; 0d63276a137cbb56734f442ee91264db) |
+| 2 | ENCFF386PMA (2,305,501; 554b5473c184357ff10156796b5f4f3a) | ENCFF675XRK (2,305,647; 2223b01f1e6faffc892eb3e5e3395938) | ENCFF505OUX (2,307,565; b6541a8cd7a0e3460e972eeeac62419d) | ENCFF288ZDV (2,307,806; 8b912f5f3cabaaf7a76e60c28b8f2d20) |
 
-The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is taken from the series inventory supplied during the audit. The binA manifest is `data/manifests/encode_encsr308osk.json`.
-
-This establishes the binA counterpart at the experiment/analysis level, but its individual file metadata have not yet been independently fetched and checksum-verified. Do not download or analyze these files until their current ENCODE status, assembly, sizes, and MD5 values are confirmed. The related series also lists binC, binD, binE, and binF experiments; they are candidate additional sorted fractions, not yet part of the verified binA/binB intake.
+The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is confirmed by the individual ENCODE file records. All eight records were individually checked on 2026-12-26: each is released, TSV, guide quantifications, hg19, with the biological and technical replicate fields matching the aliases. Exact byte sizes and MD5 checksums are recorded in `data/manifests/encode_encsr308osk.json`. The binA files are metadata-cleared for download; local checksum verification remains pending. The related series also lists binC, binD, binE, and binF experiments; they are candidate additional sorted fractions, not yet part of the verified binA/binB intake.
 
 ## Important limits / open questions
 
@@ -63,3 +61,8 @@ This establishes the binA counterpart at the experiment/analysis level, but its 
 - Pipeline conversion script: https://github.com/EngreitzLab/crispri-flowfish/blob/master/workflow/scripts/convert_to_real_space.py
 - ENCODE analysis: https://www.encodeproject.org/analyses/ENCAN591FIN/
 - ENCODE experiment: https://www.encodeproject.org/functional-characterization-experiments/ENCSR650GUQ/
+
+
+## BinA individual metadata verification
+
+All eight binA file records were fetched individually from ENCODE on 2026-12-26. All report `status=released`, `file_format=tsv`, `output_type=guide quantifications`, `assembly=hg19`, and the expected biological and technical replicate fields. The exact MD5 and byte-size values are stored in the binA manifest. This is metadata verification only; the downloaded bytes must still be checked against these values.
