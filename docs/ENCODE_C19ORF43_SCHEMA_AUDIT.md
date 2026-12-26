@@ -47,7 +47,7 @@ The related functional-characterization series `ENCSR101JKC` identifies `ENCSR30
 | 1 | ENCFF409JKF (2,308,202; 69fab2c5d514a9175de42bf2865a61da) | ENCFF578SHH (2,307,452; f1921f020c7f87c5b5381698103036c5) | ENCFF026QAO (2,307,165; 77991d87678a2d9a703b459699fa0661) | ENCFF116UUT (2,307,577; 0d63276a137cbb56734f442ee91264db) |
 | 2 | ENCFF386PMA (2,305,501; 554b5473c184357ff10156796b5f4f3a) | ENCFF675XRK (2,305,647; 2223b01f1e6faffc892eb3e5e3395938) | ENCFF505OUX (2,307,565; b6541a8cd7a0e3460e972eeeac62419d) | ENCFF288ZDV (2,307,806; 8b912f5f3cabaaf7a76e60c28b8f2d20) |
 
-The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is confirmed by the individual ENCODE file records. All eight records were individually checked on 2026-12-26: each is released, TSV, guide quantifications, hg19, with the biological and technical replicate fields matching the aliases. Exact byte sizes and MD5 checksums are recorded in `data/manifests/encode_encsr308osk.json`. The binA files were downloaded locally on 2026-12-26; all eight passed exact byte-size and MD5 verification. The related series also lists binC, binD, binE, and binF experiments; they are candidate additional sorted fractions, not yet part of the verified binA/binB intake.
+The aliases identify these as binA files. Their mapping to two biological replicates and four PCR replicates is confirmed by the individual ENCODE file records. All eight records were individually checked on 2026-12-26: each is released, TSV, guide quantifications, hg19, with the biological and technical replicate fields matching the aliases. Exact byte sizes and MD5 checksums are recorded in `data/manifests/encode_encsr308osk.json`. The binA files were downloaded locally on 2026-12-26; all eight passed exact byte-size and MD5 verification. The related series contains four additional C19orf43/K562 Flow-FISH experiments explicitly aliased binC, binD, binE, and binF. A user-run inventory query on 2026-12-26 confirmed eight released guide-quantification TSVs per fraction, each assigned to two biological replicates with four PCR replicates each. These are part of the same C19orf43 series and complete the six-fraction metadata inventory; local acquisition and checksum verification of C–F remain outstanding.
 
 ## Important limits / open questions
 
@@ -146,3 +146,23 @@ Source files:
 - https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/rules/common.smk
 
 **Current gate:** do not fit the MLE or derive fraction-expression estimates from binA/binB alone. First verify the complete A–F fraction inventory and obtain the matching `Batch_Sample.txt` sort-parameter file (or a documented equivalent for the actual sorter).
+
+
+## Complete six-fraction metadata inventory (2026-12-26)
+
+A user-run ENCODE API audit of functional-characterization series `ENCSR101JKC` identified the following six distinct C19orf43/K562 Flow-FISH experiments by their explicit aliases:
+
+| Fraction | Experiment accession | Alias |
+|---|---|---|
+| A | ENCSR308OSK | CRISPRiFlowFISH-K562-C19orf43-binA |
+| B | ENCSR650GUQ | CRISPRiFlowFISH-K562-C19orf43-binB |
+| C | ENCSR972IXB | CRISPRiFlowFISH-K562-C19orf43-binC |
+| D | ENCSR435XPQ | CRISPRiFlowFISH-K562-C19orf43-binD |
+| E | ENCSR680YMO | CRISPRiFlowFISH-K562-C19orf43-binE |
+| F | ENCSR060KBF | CRISPRiFlowFISH-K562-C19orf43-binF |
+
+Each experiment's returned file records include eight released guide-quantification TSVs on hg19: two biological replicates, each with four PCR/technical replicates. This yields 48 processed guide-quantification files across A–F. The same experiment records also include the corresponding FASTQ sequencing files; the processed TSVs are the immediate analysis inputs, so FASTQ reacquisition is not required for the next intake step.
+
+**Acquisition status:** A and B have already been downloaded locally and passed ENCODE MD5 and exact byte-size checks. C, D, E, and F are confirmed in ENCODE metadata but have not yet been locally downloaded or checksum-verified. Do not describe all six fractions as locally acquired.
+
+**Interpretation:** A–F are the complete named sorted-fraction inventory for this C19orf43 series. This resolves the earlier uncertainty about whether C–F belong to the same assay. It does not resolve the exact numeric sort boundaries/means, the required matching sort-parameter file, or the 17-column TSV schema. The upstream MLE remains blocked until those are obtained and the per-library count field is traced to its generation step.
