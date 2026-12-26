@@ -235,3 +235,39 @@ This resolves the structural nature of the discrepancy: field 15 is a leading-G-
 **Interpretation boundary:** a leading G is compatible with a guide-design / expression-cassette sequence representation, but this pattern alone does not prove the exact field label, construct convention, or upstream transformation. Do not rename field 15, trim it, or infer its biological role until the exact 17-column schema or generation code maps the field. Preserve both original fields verbatim.
 
 The canonical identity join remains quantification field 14 → ENCFF287WXB GuideSequence → OligoID → ENCFF647EBF target. Field 15 is not a replacement join key. This sequence audit does not change the outstanding gates for field-5 provenance, sorter parameters, or quantitative reconstruction.
+
+
+## ENCODE 17-column guide-quantification schema resolved (2026-12-26)
+
+The 17-column positional schema is now identified from the ENCODE CRISPR working-group format definition, `guide_quant_format.txt` (repository: https://github.com/oh-jinwoo94/ENCODE/blob/main/guide_quant_format.txt). Its 17 fields map as follows:
+
+| 1-based field | ENCODE field | Definition |
+|---:|---|---|
+| 1 | `chrom` | Chromosome of perturbation target; for a guide, the PAM |
+| 2 | `chromStart` | Zero-based PAM start |
+| 3 | `chromEnd` | One-based PAM end |
+| 4 | `name` | Unique guide identifier (`gene|PerturbationTargetID` convention) |
+| 5 | `SeqCounts` | Sequencing counts associated with the guide in the collected population |
+| 6 | `strandPerturbationTarget` | Strand of perturbation target |
+| 7 | `PerturbationTargetID` | Perturbation target identifier (PAM-based for guides) |
+| 8 | `chrTSS` | Chromosome of measured-gene TSS |
+| 9 | `startTSS` | Zero-based measured-gene TSS start |
+| 10 | `endTSS` | One-based measured-gene TSS end |
+| 11 | `strandGene` | Measured-gene strand |
+| 12 | `measuredGeneSymbol` | HGNC symbol of measured gene |
+| 13 | `measuredEnsemblID` | Ensembl ID of measured gene |
+| 14 | `guideSpacerSeq` | Protospacer sequence |
+| 15 | `guideSeq` | Synthesized gRNA sequence; includes a default 5-prime G only when it was included in the synthesis design |
+| 16 | `guideType` | `targeting` or `negative_control` |
+| 17 | `Notes` | Free-text notes |
+
+This authoritative positional mapping resolves the previous uncertainty about fields 5, 14, 15, 16, and 17. In particular, field 5 is the ENCODE `SeqCounts` field, not the guide-design `score`; the prior working count-like interpretation is now supported by the format specification. Field 14 is `guideSpacerSeq`, which is the exact sequence matching the `GuideSequence` column of `ENCFF287WXB` in all 48 files. Field 15 is `guideSeq`, the synthesized sequence representation. The observed 274 cases in which field 15 has one additional leading G are exactly consistent with the schema's optional synthesis-design G; the remaining 11,339 guides have identical spacer and synthesized sequence strings.
+
+**Important unresolved data-quality issue:** the schema defines `SeqCounts` as an unsigned integer, yet prior local audits found blank field-5 values for 35 guide rows in each of the four binA biological-replicate-2 PCR files and 61 guide rows in each of the four binB biological-replicate-2 PCR files. These rows were classified as `targeting` in field 16. The blanks must remain missing, not be silently converted to zero. Investigate whether they represent absent guide counts, an upstream export convention, or a file-format exception, and reconcile this with the official schema/validator and source count-generation path before aggregation.
+
+The ENCODE format definition and validation implementation are also available at:
+- https://github.com/oh-jinwoo94/ENCODE/blob/main/guide_quant_format.txt
+- https://github.com/oh-jinwoo94/ENCODE/blob/main/check_guide_quant_format.py
+- https://github.com/ENCODE-DCC/checkfiles/blob/master/checkfiles.py (calls the ENCODE CRISPR guide-quantification validator)
+
+The ENCODE multicenter paper describes standard guide-quantification files as counts of sequencing reads mapping to each sgRNA in a given library (Yao et al., Nature Methods 2024; https://doi.org/10.1038/s41592-024-02216-7). For this dataset, field 5 should therefore be treated as the per-library guide sequencing-count field, subject to resolving the documented blanks. Preserve the original integer values and blanks per PCR/library; do not average technical replicates. The EngreitzLab workflow's documented rule is to sum PCR-replicate counts within each biological replicate before downstream Flow-FISH effect estimation.
