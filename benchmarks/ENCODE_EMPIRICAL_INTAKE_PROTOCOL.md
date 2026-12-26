@@ -43,3 +43,16 @@ ENCODE accession ENCSR580ZYW is a K562 MYC full-tiling CRISPRi HCR-FlowFISH scre
 ## Stop conditions
 
 Do not begin model fitting if selected files lack interpretable guide/element identifiers, replicate provenance, or coordinate metadata. Do not infer absence of function from a non-significant screen result without considering power, guide efficacy, assay sensitivity, and tested context. Do not call a region dark until its annotation status has been computed against a versioned, biosample-matched reference.
+
+
+## Schema audit update (2026-12-26)
+
+The experiment-level endpoint returned 16 files: eight FASTQs and eight guide-quantification TSVs. The processed files identified directly on ENCSR650GUQ are binB files only, with four PCR/technical replicates nested in each of two biological replicates. The experiment links elements reference ENCSR438GFA.
+
+Two reference inputs have now been downloaded and locally checksum-verified:
+- ENCFF287WXB: guide sequence / OligoID reference, five observed columns (`chr`, `start`, `end`, `GuideSequence`, `OligoID`).
+- ENCFF647EBF: OligoID-to-target interval mapping, two observed columns (`OligoID`, `target`).
+
+The upstream EngreitzLab pipeline README identifies the guide-design `score` column as unused by the pipeline. The blank fifth field seen in some guide-quantification rows is consistent with this design score, not a missing Flow-FISH response. Preserve blanks as missing; do not impute zero or filter guides on this field alone. Exact positional mapping across the full headerless 17-column output remains to be confirmed.
+
+See `docs/ENCODE_C19ORF43_SCHEMA_AUDIT.md` for checksums, field interpretation, and remaining stop conditions. BinA must still be located independently; do not infer it from the binB accession.
