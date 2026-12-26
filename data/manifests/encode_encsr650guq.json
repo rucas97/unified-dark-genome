@@ -214,8 +214,11 @@
       "Eight released guide-quantification TSVs are listed in the linked ENCODE analysis record. Their per-file biological and technical replicate fields have been captured from the record.",
       "Files are technical PCR replicates nested within two biological replicates; analyses must not treat the eight files as eight independent biological replicates.",
       "md5sum values are the ENCODE hex checksums. Base64 cloud metadata checksums are retained separately for cross-checking.",
-      "No quantitative values have been downloaded or analyzed yet."
-    ]
+      "No quantitative values have been downloaded or analyzed yet.",
+      "ENCFF287WXB is a five-column guide reference with observed columns chr, start, end, GuideSequence, OligoID; ENCFF647EBF is a two-column OligoID-to-target mapping. Both were downloaded locally and passed the ENCODE-declared MD5 and file-size checks.",
+      "The EngreitzLab crispri-flowfish README documents the guide-design field 'score' as not used by that pipeline. The blank fifth field observed in guide-quantification TSVs is consistent with this design-score field; retain missing values as missing and do not impute zero. Exact positional mapping in the merged 17-column TSV remains subject to schema confirmation."
+    ],
+    "reference_download_status": "two ENCODE reference TSVs downloaded and MD5/size verified locally on 2026-12-26"
   },
   "analysis_readiness": {
     "metadata_only": true,
@@ -237,5 +240,40 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC11009116/"
     ],
     "terms": "ENCODE data-use and attribution requirements must be checked for each selected file before redistribution."
-  }
+  },
+  "reference_files": [
+    {
+      "accession": "ENCFF287WXB",
+      "role": "guide_design_reference",
+      "format": "tsv",
+      "assembly": "hg19",
+      "md5sum": "0c639eaee685a5e0d49e19875c14565a",
+      "file_size": 4831425,
+      "verified_download": true,
+      "observed_columns": [
+        "chr",
+        "start",
+        "end",
+        "GuideSequence",
+        "OligoID"
+      ],
+      "source_elements_reference": "ENCSR438GFA",
+      "notes": "Guide sequence and OligoID reference. Exact schema is recorded from the downloaded file."
+    },
+    {
+      "accession": "ENCFF647EBF",
+      "role": "guide_to_target_reference",
+      "format": "tsv",
+      "assembly": "hg19",
+      "md5sum": "5ef69714b91e4ec61d84ffdece82782e",
+      "file_size": 2887699,
+      "verified_download": true,
+      "observed_columns": [
+        "OligoID",
+        "target"
+      ],
+      "source_elements_reference": "ENCSR438GFA",
+      "notes": "Maps OligoID to target interval. Preserve as a separate mapping table."
+    }
+  ]
 }
