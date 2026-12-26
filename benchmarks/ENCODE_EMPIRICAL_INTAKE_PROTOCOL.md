@@ -55,4 +55,11 @@ Two reference inputs have now been downloaded and locally checksum-verified:
 
 The upstream EngreitzLab pipeline README identifies the guide-design `score` column as unused by the pipeline. The blank fifth field seen in some guide-quantification rows is consistent with this design score, not a missing Flow-FISH response. Preserve blanks as missing; do not impute zero or filter guides on this field alone. Exact positional mapping across the full headerless 17-column output remains to be confirmed.
 
-See `docs/ENCODE_C19ORF43_SCHEMA_AUDIT.md` for checksums, field interpretation, and remaining stop conditions. BinA must still be located independently; do not infer it from the binB accession.
+See `docs/ENCODE_C19ORF43_SCHEMA_AUDIT.md` for checksums, field interpretation, and remaining stop conditions. **BinA has now been located independently:** the related series `ENCSR101JKC` identifies `ENCSR308OSK` (analysis `ENCAN068EET`) as the K562 C19orf43 binA experiment. Its inventory reports eight guide-quantification files across two biological replicates and four PCR replicates per biological replicate. A provisional intake manifest is recorded at `data/manifests/encode_encsr308osk.json`; individual file metadata and checksums remain pending.
+
+
+## BinA/binB paired-fraction intake update (2026-12-26)
+
+The C19orf43 functional-characterization series `ENCSR101JKC` links the binA experiment `ENCSR308OSK` / analysis `ENCAN068EET` with the binB experiment `ENCSR650GUQ` / analysis `ENCAN591FIN`. The binA inventory reports eight guide-quantification TSV accessions: `ENCFF409JKF`, `ENCFF578SHH`, `ENCFF026QAO`, `ENCFF116UUT`, `ENCFF386PMA`, `ENCFF675XRK`, `ENCFF505OUX`, and `ENCFF288ZDV`. Alias labels place four PCR replicates within each of two biological replicates. The new manifest is provisional because individual file status, assembly, MD5, and byte size have not yet been independently verified.
+
+Treat binA and binB as paired sorted fractions, not as independent biological replicates. Before calculating expression effects, verify the exact sorting-bin definitions and the upstream pipeline's normalization and fraction-combination procedure. The series inventory also lists binC–binF experiments; these are not included in the current binA/binB pilot until their scientific role and metadata are assessed. See `docs/ENCODE_C19ORF43_SCHEMA_AUDIT.md`.
