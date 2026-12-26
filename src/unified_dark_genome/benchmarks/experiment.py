@@ -25,7 +25,7 @@ def binary_ranking_metrics(labels: np.ndarray, scores: np.ndarray) -> dict[str, 
     tp = np.cumsum(sorted_y)
     fp = np.cumsum(~sorted_y)
     # End each tied-score block together; tie order cannot change the metric.
-    group_ends = np.r_[np.flatnonzero(np.diff(s[order]) != 0), len(s) - 1]
+    group_ends = np.r_[np.flatnonzero(np.diff(s[order]) != 0) + 1, len(s) - 1]
     tp_g, fp_g = tp[group_ends], fp[group_ends]
     tpr = np.r_[0.0, tp_g / positives]
     fpr = np.r_[0.0, fp_g / negatives]
