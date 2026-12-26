@@ -65,4 +65,4 @@ The aliases identify these as binA files. Their mapping to two biological replic
 
 ## BinA individual metadata verification
 
-All eight binA file records were fetched individually from ENCODE on 2026-12-26. All report `status=released`, `file_format=tsv`, `output_type=guide quantifications`, `assembly=hg19`, and the expected biological and technical replicate fields. The exact MD5 and byte-size values are stored in the binA manifest. This is metadata verification only; the downloaded bytes must still be checked against these values.
+All eight binA file records were fetched individually from ENCODE on 2026-12-26. All report `status=released`, `file_format=tsv`, `output_type=guide quantifications`, `assembly=hg19`, and the expected biological and technical replicate fields. The exact MD5 and byte-size values are stored in the binA manifest. All eight files were downloaded locally on 2026-12-26 using the manifest downloader; each reported `verified=true` after exact byte-size and MD5 checks.
