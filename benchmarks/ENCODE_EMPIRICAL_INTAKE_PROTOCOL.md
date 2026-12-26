@@ -66,3 +66,8 @@ Treat binA and binB as paired sorted fractions, not as independent biological re
 
 
 The binA individual-file metadata gate is complete: all eight records are individually verified as released, hg19 guide-quantification TSVs. Proceed to download only through the checksum-verifying manifest downloader; do not mark the files locally verified until byte size and MD5 pass.
+
+
+## Local binA acquisition verified (2026-12-26)
+
+The eight binA guide-quantification TSVs were downloaded locally using `scripts/download_encode_manifest.py` with manifest `data/manifests/encode_encsr308osk.json`. The command reported `verified: true` for every accession after checking both exact byte size and MD5 against the manifest. The local acquisition gate is therefore complete for binA. Raw files remain excluded from Git; only manifest metadata and verification status are committed. This does **not** yet make the dataset ready for quantitative analysis: binA/binB sort semantics, full output schema, guide matching, and pipeline normalization/fraction-combination still require confirmation.
