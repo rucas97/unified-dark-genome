@@ -1,0 +1,172 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_id": "ENCODE_ENCSR650GUQ_C19orf43",
+  "title": "K562 C19orf43 CRISPRi Flow-FISH guide quantifications",
+  "provider": "ENCODE Consortium",
+  "accession": "ENCSR650GUQ",
+  "analysis_accession": "ENCAN591FIN",
+  "study_context": {
+    "related_publication": {
+      "title": "Multicenter integrated analysis of noncoding CRISPRi screens",
+      "doi": "10.1038/s41592-024-02216-7",
+      "url": "https://www.nature.com/articles/s41592-024-02216-7"
+    },
+    "collection_scale_reported_in_publication": {
+      "screens": 108,
+      "perturbations": ">540000",
+      "genomic_coverage_mb": 24.85,
+      "confirmed_k562_cre_gene_links": 332
+    }
+  },
+  "experiment": {
+    "status_reported": "released",
+    "assay": "Flow-FISH CRISPR screen",
+    "perturbation": "CRISPRi",
+    "readout": "Flow-FISH transcript abundance",
+    "biosample": "Homo sapiens K562",
+    "biosample_type": "cell line",
+    "target_gene": "C19orf43",
+    "output_type": "guide quantifications",
+    "replication_type": "biological replicates with technical PCR replicates",
+    "biological_replicates_reported": 2,
+    "technical_replicates_per_biological_replicate_reported": 4,
+    "genome_assembly": "hg19",
+    "lab": "Jesse Engreitz, Stanford",
+    "source_analysis": "ENCAN591FIN"
+  },
+  "data_files": [
+    {
+      "accession": "ENCFF979IHY",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "639ff08d561897db6f5457664184c10c",
+      "file_size": 2306732,
+      "status": "released",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_2"
+      ],
+      "alias": "C19orf43-1-B-2.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF693URG",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": null,
+      "md5sum_base64": "x5/KTkcVHHdfaQJ1GebPRQ==",
+      "file_size": 2306725,
+      "status": "released",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_1"
+      ],
+      "alias": "C19orf43-1-B-1.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF870UST",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "7adf5b1529671530e2c85fdcfcd541a9",
+      "file_size": 2307651,
+      "status": "released",
+      "alias": "C19orf43-1-B-3.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF614ZRV",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "bcc3b180df042598a1d63f893deb33d1",
+      "file_size": 2308636,
+      "status": "released",
+      "alias": "C19orf43-1-B-4.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF918IIP",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "4cbe742295072818050791541c017b49",
+      "file_size": 2306521,
+      "status": "released",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_1"
+      ],
+      "alias": "C19orf43-2-B-1.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF295VEI",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "003f4d7df7c2946b7c9ae115281e0aa7",
+      "file_size": 2306770,
+      "status": "released",
+      "alias": "C19orf43-2-B-2.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF690MAS",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "39187394fecf864f745f6829eb7a69ac",
+      "file_size": 2306770,
+      "status": "released",
+      "alias": "C19orf43-2-B-3.guide_level_per_rep.tsv"
+    },
+    {
+      "accession": "ENCFF825WSH",
+      "file_format": "tsv",
+      "output_type": "guide quantifications",
+      "assembly": "hg19",
+      "md5sum": "d3bb8e097953a5cc5eeaae340073bd5a",
+      "file_size": 2306891,
+      "status": "released",
+      "alias": "C19orf43-2-B-4.guide_level_per_rep.tsv"
+    }
+  ],
+  "acquisition": {
+    "analysis_record": "https://www.encodeproject.org/analyses/ENCAN591FIN/",
+    "experiment_record": "https://www.encodeproject.org/functional-characterization-experiments/ENCSR650GUQ/",
+    "metadata_endpoint": "https://www.encodeproject.org/experiments/ENCSR650GUQ/?format=json&frame=embedded",
+    "file_inventory_status": "eight released guide-quantification TSVs identified in ENCODE analysis record",
+    "download_status": "not_started",
+    "notes": [
+      "The file inventory is from the ENCODE analysis record; run the repository metadata inspector to independently refresh all file metadata and audit objects before downloading.",
+      "Technical replicate identifiers and biological replicate mappings must be rechecked against each individual file record. The manifest records aliases and replicate metadata only where explicitly visible in the source.",
+      "No quantitative values have been downloaded or analyzed yet.",
+      "Do not treat technical PCR replicates as independent biological replicates."
+    ]
+  },
+  "analysis_readiness": {
+    "metadata_only": true,
+    "ready_for_quantitative_analysis": false,
+    "blocking_requirements": [
+      "Run the ENCODE metadata inspector and reconcile the complete file inventory",
+      "Retrieve and inspect file headers and README/schema metadata",
+      "Verify guide identifiers, effect-size and uncertainty columns, and replicate semantics",
+      "Verify coordinate conventions and guide-to-element mapping from the reference elements file",
+      "Recompute and verify file checksums after download",
+      "Determine independent training, tuning, and held-out partitions before model fitting"
+    ]
+  },
+  "provenance": {
+    "retrieved_on": "2026-12-26",
+    "sources": [
+      "https://www.encodeproject.org/analyses/ENCAN591FIN/",
+      "https://www.encodeproject.org/functional-characterization-experiments/ENCSR650GUQ/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11009116/"
+    ],
+    "terms": "ENCODE data-use and attribution requirements must be checked for each selected file before redistribution."
+  }
+}
