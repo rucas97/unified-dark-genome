@@ -17,11 +17,13 @@ Some regulatory influence is context-dependent and distributed across interactin
 ## Current implementation
 
 - A reproducible synthetic multi-context network generator with known adjacency, signed weights, exogenous context drives, latent trajectories, and noisy observations.
-- A transparent lagged-linear network-recovery baseline for initial synthetic comparisons.
-- Unit tests for array shapes, determinism, network constraints, spectral-radius bounds, and invalid inputs.
-- A written synthetic benchmark protocol.
+- A transparent lagged-linear network-recovery baseline and a factorial stress-test grid over noise, trajectory length, network density, and context specificity.
+- A four-arm pairwise perturbation benchmark with Benjamini-Hochberg FDR control for detecting non-additivity.
+- A stable linear-network benchmark that decomposes direct and indirect perturbation propagation paths when the ground-truth network is known.
+- A two-element response-pattern benchmark for additive, redundant, cooperative, and antagonistic synthetic modules, with confusion matrices and replication/noise stress tests.
+- Automated tests covering reproducibility, validation failures, known-truth recovery, FDR behavior, path decomposition, and mechanism-pattern classification.
 
-The simulator is a controlled mathematical testbed, not a mechanistic model of chromatin biology. The baseline is deliberately simple and is not the proposed final model. Tests are defined but must pass continuous integration before this milestone is considered validated.
+The simulators are controlled mathematical testbeds, not mechanistic models of chromatin biology. In particular, a non-additive four-arm contrast does not by itself establish cooperation, redundancy, or antagonism in a biological system. The baseline estimators are deliberately transparent starting points, not the proposed final model. Empirical validation and comparisons with strong external baselines remain outstanding.
 
 ## Research principles
 
