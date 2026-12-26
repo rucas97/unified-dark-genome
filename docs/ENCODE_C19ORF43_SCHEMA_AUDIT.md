@@ -127,3 +127,22 @@ Sources inspected:
 This source confirms the pipeline's intended PCR aggregation and model inputs, but does not by itself prove which of the 17 submitted TSV columns corresponds to the upstream per-library `count` field. The count-like interpretation of field 5 remains a strong working hypothesis based on its integer-valued, library-specific behavior and the guide-quantification context; positional mapping to the upstream count field still needs direct lineage/schema confirmation.
 
 **Analysis gate:** do not average PCR files. If field 5 is verified as the per-library guide count, reproduce the documented sum within each biological replicate and Flow-FISH bin, preserving OligoID/guide identity and explicit missingness semantics. Before estimating expression effects, retrieve and validate all relevant sorted-bin files and the exact sort-parameter file used for this screen.
+
+
+## MLE implementation audit: full sorted-bin set and sort parameters (2026-12-26)
+
+A direct inspection of the upstream `workflow/scripts/estimate_effect_sizes.R` and `workflow/rules/estimate_effect_sizes.smk` establishes the model inputs more precisely:
+
+- The MLE rule consumes a biological-replicate-level count matrix, the guide design, and a sort-parameter file.
+- The sort-parameter loader used by this workflow is `loadSortParams_BigFoot_noTotal`. It expects sort-parameter columns `Mean`, `Min`, `Max`, `Bin`, and `Count`; it uses per-bin means and bounds to construct the likelihood model.
+- The weighted-average initialization explicitly treats bin `A` as the lower-end bin (uses its upper bound) and bin `F` as the upper-end bin (uses its lower bound). The likelihood code also models an additional unobserved tail bin outside the measured bins.
+- The workflow's sort-parameter path is constructed as `sortparamsdir/{Batch}_{Sample}.txt` from the sample-sheet `Batch` and `Sample` values.
+
+Therefore, binA and binB alone are **not sufficient to reproduce the published Flow-FISH MLE**. The remaining sorted fractions and exact sort-parameter file are required to determine the full measurement intervals and reconstruct the model input. The existence of binC–binF records in the related ENCODE series is a lead, not yet proof that each is part of this exact C19orf43 assay. Verify their experiment accessions, aliases, biological replicate assignments, PCR replicates, file status, and checksums before adding them.
+
+Source files:
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/scripts/estimate_effect_sizes.R
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/rules/estimate_effect_sizes.smk
+- https://github.com/EngreitzLab/crispri-flowfish/blob/main/workflow/rules/common.smk
+
+**Current gate:** do not fit the MLE or derive fraction-expression estimates from binA/binB alone. First verify the complete A–F fraction inventory and obtain the matching `Batch_Sample.txt` sort-parameter file (or a documented equivalent for the actual sorter).
