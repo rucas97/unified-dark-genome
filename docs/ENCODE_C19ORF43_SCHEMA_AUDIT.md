@@ -87,3 +87,22 @@ Field-5 missingness by classification is structured. In binA, each of four files
 For every biological replicate in both fractions, field-5 values differ across PCR files for every key with complete values (11,613 keys in biological replicate 1; 11,578 in binA replicate 2; 11,551 in binB replicate 2). The missing keys account for the remainder in replicate 2. Example values for the same guide vary strongly across PCR files (e.g. binA replicate 1: 0, 2, 6, 5; binB replicate 1: 29, 7, 8, 12). This is evidence that field 5 is not a fixed guide-design annotation. It appears replicate/library-specific, but its precise biological/statistical meaning remains unresolved. Do not impute, filter, or aggregate it until schema and pipeline provenance are verified.
 
 The paired guide universe is structurally complete across binA and binB. Quantitative analysis remains blocked pending exact 17-column schema mapping, bin definitions, pipeline normalization/fraction combination, and replicate-level value provenance.
+
+
+## Field-5 numerical diagnostics across all 16 files (2026-12-26)
+
+A user-run numeric audit was completed for every binA and binB guide-quantification TSV. All nonblank field-5 entries parsed as numeric values; every parsed value was integer-valued. No nonnumeric values were observed.
+
+| Fraction | Biological replicate | Files | Nonblank values per file | Missing per file | Sum range across PCR files | Zero range across PCR files | Observed value range |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| binA | 1 | 4 | 11,613 | 0 | 1,335,973–1,578,401 | 90–102 | 0–11,448 |
+| binA | 2 | 4 | 11,578 | 35 | 1,354,284–2,205,750 | 525–623 | 0–41,266 |
+| binB | 1 | 4 | 11,613 | 0 | 1,213,588–1,696,521 | 63–91 | 0–12,062 |
+| binB | 2 | 4 | 11,552 | 61 | 1,720,589–1,841,945 | 715–802 | 0–30,791 |
+
+The exact per-file sums, zero counts, minima, and maxima were supplied in the user-run diagnostic output. The audit confirms that field 5 behaves numerically like a nonnegative integer-valued per-library quantity. Combined with its PCR-to-PCR variability for the same guide keys, this is consistent with a guide-level sequencing/read-count quantity. It is not, by itself, proof that field 5 is raw mapped read counts: integer-valued quantities can have other meanings, and the 17-column positional schema has not yet been independently mapped.
+
+The missing-value pattern is reproducible within biological replicate: binA replicate 2 has 35 missing keys in each PCR file; binB replicate 2 has 61 missing keys in each PCR file. Replicate 1 has no missing field-5 values in either fraction. These blanks must remain missing until the upstream generation logic explains them; they must not be silently converted to zero.
+
+**Interpretation update:** the combined structural, PCR-consistency, and numerical evidence now supports the working hypothesis that field 5 is a per-library guide-level count-like measurement. The exact semantic label remains provisional. Do not yet aggregate PCRs, infer expression effects, or treat the values as confirmed raw read counts. The upstream workflow's documented PCR aggregation behavior must be reconciled with the actual 17-column file-generation path before analysis.
+
