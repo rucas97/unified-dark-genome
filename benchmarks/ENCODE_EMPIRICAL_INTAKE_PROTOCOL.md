@@ -105,3 +105,14 @@ The local structural audit `scripts/audit_c19orf43_six_bin_structure.py` complet
 The composite key uses 1-based fields 4, 7, and 12–17. This demonstrates complete structural matching under the audit's key definition; canonical OligoID identity still requires explicit reconciliation to the ENCODE reference files. The audit output was written locally to `results/encode_c19orf43_six_bin_structural_audit.json`; raw TSVs and local derived results are not committed.
 
 **Intake status:** acquisition/checksum verification and six-fraction structural matching are complete. A matched guide-by-fraction data structure is now feasible. Quantitative reconstruction remains blocked pending exact 17-column schema/field-5 lineage, OligoID reconciliation, exact sorter parameters, and the upstream normalization and fraction-combination procedure. Preserve PCR replicates within biological replicates; do not treat the eight files per fraction as eight independent biological replicates.
+
+
+## Canonical guide identity established (2026-12-26)
+
+A reproducible audit now reconciles all 48 A–F quantification TSVs to the ENCODE guide and target references. The guide reference `ENCFF287WXB` contains 77,403 unique GuideSequence/OligoID pairs with one-to-one mappings. The target reference `ENCFF647EBF` contains 77,734 unique OligoID/target pairs, with no OligoID assigned multiple target labels.
+
+In every quantification file, 1-based field 14 matches all 11,613 observed guide sequences exactly. Every sequence maps to one OligoID, and every resulting OligoID maps to one target label. No unmatched or ambiguous joins were observed; the same 11,613-sequence set occurs in all 48 files. The canonical identity chain is quantification field 14 → guide-reference OligoID → target-reference target.
+
+Field 15 is not interchangeable with field 14: it matches field 14 for 11,339 rows and differs for 274 rows in every file. Preserve it separately pending schema provenance. Reproduce the audit with `scripts/audit_c19orf43_canonical_guide_crosswalk.py`.
+
+**Updated gate:** canonical guide identity and target linkage are established. Quantitative reconstruction remains blocked by field-5 provenance, exact field schema, sorter parameters, and upstream normalization/fraction-combination procedures.
