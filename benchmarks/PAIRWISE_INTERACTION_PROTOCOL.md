@@ -12,7 +12,7 @@ For each synthetic module, measure four arms: control (0), perturb element A, pe
 \widehat{\gamma}=\bar Y_{AB}-\bar Y_A-\bar Y_B+\bar Y_0.
 \]
 
-Under an additive response model its expectation is zero. Positive and negative true interaction terms represent super-additive and sub-additive/antagonistic departures, respectively. The current detector uses a two-sided normal approximation threshold of |z| >= 1.96.
+Under an additive response model its expectation is zero. Positive and negative true interaction terms represent super-additive and sub-additive/antagonistic departures, respectively. The current detector uses a two-sided normal-approximation p-value and Benjamini-Hochberg false-discovery-rate (FDR) control at α = 0.05 across modules within each simulated replicate. This controls the expected false-discovery proportion under the assumptions of the procedure; it does not guarantee zero false positives.
 
 ## Grid
 
@@ -23,4 +23,4 @@ Under an additive response model its expectation is zero. Positive and negative 
 
 ## Outcomes and caveats
 
-Report precision, recall, specificity, and interaction-sign accuracy. This is a simple statistical power benchmark, not a model of chromatin biophysics. The normal threshold is a nominal per-module test and does not correct for multiple testing; future versions must include FDR control and heteroscedasticity/missingness checks. The simulation assumes all four perturbation arms are measured and randomized without confounding.
+Report precision, recall, specificity, and interaction-sign accuracy. This is a simple statistical power benchmark, not a model of chromatin biophysics. The normal threshold is a nominal per-module test and does not correct for multiple testing; heteroscedasticity/missingness checks remain future work. The simulation assumes all four perturbation arms are measured and randomized without confounding.
