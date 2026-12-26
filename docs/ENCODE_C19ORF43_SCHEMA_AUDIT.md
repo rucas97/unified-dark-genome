@@ -66,3 +66,19 @@ The aliases identify these as binA files. Their mapping to two biological replic
 ## BinA individual metadata verification
 
 All eight binA file records were fetched individually from ENCODE on 2026-12-26. All report `status=released`, `file_format=tsv`, `output_type=guide quantifications`, `assembly=hg19`, and the expected biological and technical replicate fields. The exact MD5 and byte-size values are stored in the binA manifest. All eight files were downloaded locally on 2026-12-26 using the manifest downloader; each reported `verified=true` after exact byte-size and MD5 checks.
+
+
+## Guide-identity and paired-fraction audit (2026-12-26)
+
+A user-run identity audit constructed a composite key from 17-column fields 4, 7, and 12–17 (1-based positions). Results:
+
+- Every one of the 16 files contains 11,613 records and 11,613 unique composite keys (zero duplicate keys).
+- All four PCR files within binA have identical key sets.
+- All four PCR files within binB have identical key sets.
+- The binA and binB key sets are identical: 11,613 common keys, zero binA-only, and zero binB-only.
+
+This supports a complete one-to-one guide-record join between the two sorted fractions using the audited composite key. It does not yet prove that the key is a canonical guide identifier or that every row is an independent guide; the reference OligoID mapping should still be reconciled.
+
+Field-5 missingness by classification is structured. In binA, each of four files (ENCFF288ZDV, ENCFF386PMA, ENCFF505OUX, ENCFF675XRK) has 35 missing field-5 values, all classified as targeting / NA; the other four files have none. In binB, each of four files (ENCFF295VEI, ENCFF690MAS, ENCFF825WSH, ENCFF918IIP) has 61 missing values: 58 targeting / NA and 3 negative_control / NA; the other four files have none. The user output reports counts by class, not the exact identities of missing keys. Next verify missing-key set concordance across PCR replicates and compare field-5 values for the same keys across all technical replicates. Do not impute or filter on this field before its lineage and semantics are confirmed.
+
+The paired guide universe is structurally complete across binA and binB. Quantitative analysis remains blocked pending exact 17-column schema mapping, bin definitions, pipeline normalization/fraction combination, and replicate-level value provenance.
