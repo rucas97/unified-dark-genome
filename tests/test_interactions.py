@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 from unified_dark_genome.benchmarks.interactions import (
