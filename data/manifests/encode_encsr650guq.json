@@ -43,18 +43,31 @@
       "md5sum": "639ff08d561897db6f5457664184c10c",
       "file_size": 2306732,
       "status": "released",
-      "alias": "C19orf43-1-B-2.guide_level_per_rep.tsv"
+      "alias": "C19orf43-1-B-2.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_2"
+      ],
+      "md5sum_base64": "Y5/wjVYYl9tvVFdmQYTBDA=="
     },
     {
       "accession": "ENCFF693URG",
       "file_format": "tsv",
       "output_type": "guide quantifications",
       "assembly": "hg19",
-      "md5sum": null,
+      "md5sum": "c79fca4e47151c775f69027519e6cf45",
       "md5sum_base64": "x5/KTkcVHHdfaQJ1GebPRQ==",
       "file_size": 2306725,
       "status": "released",
-      "alias": "C19orf43-1-B-1.guide_level_per_rep.tsv"
+      "alias": "C19orf43-1-B-1.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_1"
+      ]
     },
     {
       "accession": "ENCFF870UST",
@@ -64,7 +77,14 @@
       "md5sum": "7adf5b1529671530e2c85fdcfcd541a9",
       "file_size": 2307651,
       "status": "released",
-      "alias": "C19orf43-1-B-3.guide_level_per_rep.tsv"
+      "alias": "C19orf43-1-B-3.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_3"
+      ],
+      "md5sum_base64": "et9bFSlnFTDiyF/c/NVBqQ=="
     },
     {
       "accession": "ENCFF614ZRV",
@@ -74,7 +94,14 @@
       "md5sum": "bcc3b180df042598a1d63f893deb33d1",
       "file_size": 2308636,
       "status": "released",
-      "alias": "C19orf43-1-B-4.guide_level_per_rep.tsv"
+      "alias": "C19orf43-1-B-4.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        1
+      ],
+      "technical_replicates": [
+        "1_4"
+      ],
+      "md5sum_base64": "vMOxgN8EJZih1j+JPesz0Q=="
     },
     {
       "accession": "ENCFF918IIP",
@@ -84,7 +111,14 @@
       "md5sum": "4cbe742295072818050791541c017b49",
       "file_size": 2306521,
       "status": "released",
-      "alias": "C19orf43-2-B-1.guide_level_per_rep.tsv"
+      "alias": "C19orf43-2-B-1.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_1"
+      ],
+      "md5sum_base64": "TL50IpUHKBgFB5FUHAF7SQ=="
     },
     {
       "accession": "ENCFF295VEI",
@@ -94,7 +128,14 @@
       "md5sum": "003f4d7df7c2946b7c9ae115281e0aa7",
       "file_size": 2306770,
       "status": "released",
-      "alias": "C19orf43-2-B-2.guide_level_per_rep.tsv"
+      "alias": "C19orf43-2-B-2.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_2"
+      ],
+      "md5sum_base64": "AD9NfffClGt8muEVKB4Kpw=="
     },
     {
       "accession": "ENCFF690MAS",
@@ -103,7 +144,15 @@
       "assembly": "hg19",
       "md5sum": "39187394fecf864f745f6829eb7a69ac",
       "status": "released",
-      "alias": "C19orf43-2-B-3.guide_level_per_rep.tsv"
+      "alias": "C19orf43-2-B-3.guide_level_per_rep.tsv",
+      "file_size": 2306609,
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_3"
+      ],
+      "md5sum_base64": "ORhzlP7Phk90X2gp63pprA=="
     },
     {
       "accession": "ENCFF825WSH",
@@ -113,7 +162,14 @@
       "md5sum": "d3bb8e097953a5cc5eeaae340073bd5a",
       "file_size": 2306891,
       "status": "released",
-      "alias": "C19orf43-2-B-4.guide_level_per_rep.tsv"
+      "alias": "C19orf43-2-B-4.guide_level_per_rep.tsv",
+      "biological_replicates": [
+        2
+      ],
+      "technical_replicates": [
+        "2_4"
+      ],
+      "md5sum_base64": "07uOCXlTpcxe6q40AHO9Wg=="
     }
   ],
   "acquisition": {
@@ -123,20 +179,19 @@
     "file_inventory_status": "eight released guide-quantification TSVs identified in ENCODE analysis record",
     "download_status": "not_started",
     "notes": [
-      "The file inventory is from the ENCODE analysis record; run the repository metadata inspector to independently refresh all file metadata and audit objects before downloading.",
-      "Technical replicate identifiers and biological replicate mappings must be rechecked against each individual file record. The manifest records aliases and replicate metadata only where explicitly visible in the source.",
-      "No quantitative values have been downloaded or analyzed yet.",
-      "Do not treat technical PCR replicates as independent biological replicates.",
-      "The file aliases contain replicate/bin labels, but biological and technical replicate fields have not been assigned from aliases alone; the underlying ENCODE replicate objects must be inspected."
+      "Eight released guide-quantification TSVs are listed in the linked ENCODE analysis record. Their per-file biological and technical replicate fields have been captured from the record.",
+      "Files are technical PCR replicates nested within two biological replicates; analyses must not treat the eight files as eight independent biological replicates.",
+      "md5sum values are the ENCODE hex checksums. Base64 cloud metadata checksums are retained separately for cross-checking.",
+      "No quantitative values have been downloaded or analyzed yet."
     ]
   },
   "analysis_readiness": {
     "metadata_only": true,
     "ready_for_quantitative_analysis": false,
     "blocking_requirements": [
+      "Inspect TSV headers and confirm guide-level effect-size, uncertainty, and count columns",
       "Run the ENCODE metadata inspector and reconcile the complete file inventory",
       "Retrieve and inspect file headers and README/schema metadata",
-      "Verify guide identifiers, effect-size and uncertainty columns, and replicate semantics",
       "Verify coordinate conventions and guide-to-element mapping from the reference elements file",
       "Recompute and verify file checksums after download",
       "Determine independent training, tuning, and held-out partitions before model fitting"
