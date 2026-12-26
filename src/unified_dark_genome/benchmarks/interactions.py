@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import numpy as np\nfrom scipy.stats import norm
+import numpy as np
+from scipy.stats import norm
 
 
 def benjamini_hochberg(p_values: np.ndarray, *, alpha: float = 0.05) -> dict:
