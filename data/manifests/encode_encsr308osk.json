@@ -26,7 +26,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-1-A-1.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep1_guide_quant",
       "biological_replicates": [
         1
       ],
@@ -44,7 +44,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-1-A-2.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep2_guide_quant",
       "biological_replicates": [
         1
       ],
@@ -62,7 +62,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-1-A-3.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep3_guide_quant",
       "biological_replicates": [
         1
       ],
@@ -80,7 +80,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-1-A-4.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep1-binA-pcrrep4_guide_quant",
       "biological_replicates": [
         1
       ],
@@ -98,7 +98,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-2-A-1.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep1_guide_quant",
       "biological_replicates": [
         2
       ],
@@ -116,7 +116,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-2-A-2.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep2_guide_quant",
       "biological_replicates": [
         2
       ],
@@ -134,7 +134,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-2-A-3.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep3_guide_quant",
       "biological_replicates": [
         2
       ],
@@ -152,7 +152,7 @@
       "output_type": "guide quantifications",
       "assembly": "hg19",
       "status": "reported released in ENCODE series inventory; verify individual file metadata",
-      "alias": "C19orf43-2-A-4.guide_level_per_rep.tsv",
+      "alias": "jesse-engreitz:CRISPRiFlowFISH-K562-C19orf43-biorep2-binA-pcrrep4_guide_quant",
       "biological_replicates": [
         2
       ],
