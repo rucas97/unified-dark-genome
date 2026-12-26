@@ -71,3 +71,21 @@ The binA individual-file metadata gate is complete: all eight records are indivi
 ## Local binA acquisition verified (2026-12-26)
 
 The eight binA guide-quantification TSVs were downloaded locally using `scripts/download_encode_manifest.py` with manifest `data/manifests/encode_encsr308osk.json`. The command reported `verified: true` for every accession after checking both exact byte size and MD5 against the manifest. The local acquisition gate is therefore complete for binA. Raw files remain excluded from Git; only manifest metadata and verification status are committed. This does **not** yet make the dataset ready for quantitative analysis: full output schema/field lineage, complete sorted-bin inventory, sort-parameter provenance, guide-to-OligoID reconciliation, and pipeline normalization/fraction-combination still require confirmation.
+
+
+## Complete C19orf43 sorted-bin inventory (2026-12-26)
+
+A user-run query of the ENCODE functional-characterization series `ENCSR101JKC` resolved six distinct K562 C19orf43 Flow-FISH experiments, with aliases explicitly identifying sorted fractions A–F:
+
+| Fraction | Functional-characterization experiment | Alias suffix |
+|---|---|---|
+| A | ENCSR308OSK | binA |
+| B | ENCSR650GUQ | binB |
+| C | ENCSR972IXB | binC |
+| D | ENCSR435XPQ | binD |
+| E | ENCSR680YMO | binE |
+| F | ENCSR060KBF | binF |
+
+For each of the six experiments, the returned individual file records include eight released guide-quantification TSVs (hg19): biological replicates 1 and 2, each with PCR replicates 1–4. Thus the complete metadata inventory is 48 processed guide-quantification files across six fractions. The C–F records are now confirmed as belonging to the same C19orf43/K562 Flow-FISH series; they are no longer merely speculative candidates.
+
+This establishes metadata coverage, not local acquisition. Only A and B were previously downloaded and checksum-verified. C–F still require retrieval and local MD5/byte-size verification before analysis. The sort-parameter file and exact mapping of the 17-column quantification schema remain unresolved. Do not fit the upstream MLE until the full six-bin count matrix and matching sort parameters are available.
