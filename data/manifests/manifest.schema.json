@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rucas97/unified-dark-genome/blob/main/data/manifests/manifest.schema.json",
+  "title": "Unified Dark Genome dataset manifest",
+  "type": "object",
+  "required": ["manifest_version", "dataset_id", "title", "provider", "accession", "experiment", "data_files", "acquisition", "analysis_readiness", "provenance"],
+  "properties": {
+    "manifest_version": {"type": "string"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "provider": {"type": "string", "minLength": 1},
+    "accession": {"type": "string", "minLength": 1},
+    "experiment": {
+      "type": "object",
+      "required": ["assay", "perturbation", "biosample", "genome_assembly"],
+      "properties": {
+        "assay": {"type": "string"},
+        "perturbation": {"type": "string"},
+        "biosample": {"type": "string"},
+        "genome_assembly": {"type": "string"},
+        "screened_region": {
+          "type": "object",
+          "required": ["chrom", "start", "end", "coordinate_convention"],
+          "properties": {
+            "chrom": {"type": "string"},
+            "start": {"type": "integer", "minimum": 0},
+            "end": {"type": "integer", "minimum": 1},
+            "coordinate_convention": {"enum": ["0-based half-open", "1-based closed"]}
+          }
+        }
+      }
+    },
+    "data_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["accession", "file_format", "output_type", "assembly", "md5sum", "status"],
+        "properties": {
+          "accession": {"type": "string"},
+          "file_format": {"type": "string"},
+          "output_type": {"type": "string"},
+          "assembly": {"type": ["string", "null"]},
+          "md5sum": {"type": "string"},
+          "status": {"type": "string"},
+          "replicate_accessions": {"type": "array", "items": {"type": "string"}},
+          "href": {"type": "string"}
+        }
+      }
+    },
+    "acquisition": {"type": "object"},
+    "analysis_readiness": {"type": "object"},
+    "provenance": {"type": "object"}
+  },
+  "additionalProperties": true
+}
