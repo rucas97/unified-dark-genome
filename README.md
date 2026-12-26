@@ -2,7 +2,7 @@
 
 **A computational research programme for discovering context-dependent, distributed regulatory architecture in poorly characterized genomic regions.**
 
-Status: research prototype / methods development. No biological discovery claims have yet been established.
+Status: early research prototype / methods development. No biological discovery claims have been established.
 
 ## Research question
 
@@ -12,7 +12,16 @@ We use *dark genome* as an operational term for regions with incomplete or weak 
 
 ## Core hypothesis
 
-Some regulatory influence is context-dependent and distributed across interacting elements. Consequently, an element's marginal association with an output may underestimate its conditional contribution within a regulatory module. This hypothesis must be tested against redundancy, correlation, assay bias, and strong existing baselines.
+Some regulatory influence is context-dependent and distributed across interacting elements. An element's marginal association with an output may therefore underestimate its conditional contribution within a regulatory module. This must be tested against redundancy, correlation, assay bias, and strong existing baselines.
+
+## Current implementation
+
+- A reproducible synthetic multi-context network generator with known adjacency, signed weights, exogenous context drives, latent trajectories, and noisy observations.
+- A transparent lagged-linear network-recovery baseline for initial synthetic comparisons.
+- Unit tests for array shapes, determinism, network constraints, spectral-radius bounds, and invalid inputs.
+- A written synthetic benchmark protocol.
+
+The simulator is a controlled mathematical testbed, not a mechanistic model of chromatin biology. The baseline is deliberately simple and is not the proposed final model. Tests are defined but must pass continuous integration before this milestone is considered validated.
 
 ## Research principles
 
@@ -25,20 +34,19 @@ Some regulatory influence is context-dependent and distributed across interactin
 - Preserve dataset provenance, genome builds, biosample metadata, and licensing.
 - Do not claim causality from observational information measures.
 
-## Initial work packages
+## Work packages
 
-1. **Scientific audit:** map the existing literature and define a falsifiable novelty claim.
+1. **Scientific audit:** map existing literature and define a falsifiable novelty claim.
 2. **Formal model:** specify context-dependent latent dynamics and observation models.
 3. **Synthetic benchmark:** generate regulatory systems with known ground truth.
 4. **Identifiability and calibration:** test parameter recovery, uncertainty, and failure modes.
-5. **External validation:** evaluate against public annotations and independent perturbation screens.
+5. **External validation:** evaluate public annotations and independent perturbation screens.
 6. **Discovery:** only after validation, characterize high-confidence annotation-discordant candidates.
 
 ## Repository map
 
 - `docs/`: proposal, model, validation, assumptions, and decision records.
-- `src/`: implementation modules (to be added after specifications stabilize).
-- `simulations/`: synthetic regulatory worlds and ground-truth generators.
+- `src/unified_dark_genome/`: research package and simulation modules.
 - `benchmarks/`: baseline definitions and evaluation protocols.
 - `data/manifests/`: dataset manifests; do not commit large raw datasets.
 - `validation/`: independent validation configurations and results.
@@ -47,19 +55,9 @@ Some regulatory influence is context-dependent and distributed across interactin
 
 ## First-paper success criteria
 
-A first paper should make a defensible biological or methodological discovery, not merely publish a score. At minimum it must demonstrate:
-
-- reproducible recovery of known structure in synthetic systems;
-- calibrated uncertainty and robust behavior under realistic missingness;
-- incremental value over well-chosen baselines on held-out data;
-- independent perturbation support for a prespecified set of predictions;
-- transparent reporting of negative results and limitations.
+A first paper should make a defensible biological or methodological discovery, not merely publish a score. At minimum it must demonstrate reproducible recovery of known structure in synthetic systems; calibrated uncertainty and robust behavior under realistic missingness; incremental value over well-chosen baselines on held-out data; independent perturbation support for prespecified predictions; and transparent reporting of negative results and limitations.
 
 If these criteria are not met, the model or claim will be revised rather than promoted.
-
-## Current status
-
-The repository is being initialized. The mathematical specification and novelty audit are provisional research documents, not validated results. No raw biological datasets, trained models, or discovery claims are included yet.
 
 ## Citation
 
