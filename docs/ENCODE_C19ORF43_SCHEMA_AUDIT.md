@@ -175,3 +175,22 @@ The C–F manifest builder retrieved and validated eight released hg19 guide-qua
 Together with the previously verified eight binA and eight binB files, all 48 guide-quantification TSVs across fractions A–F are now locally acquired and checksum-verified. Raw data remain local and are not committed to Git.
 
 This completes the six-fraction acquisition gate only. It does not resolve the 17-column field mapping, the meaning of field 5, or the exact sorter parameters. Quantitative reconstruction and MLE remain blocked until those provenance requirements are met.
+
+
+## Six-fraction structural audit completed (2026-12-26)
+
+The committed audit script `scripts/audit_c19orf43_six_bin_structure.py` was run locally against all 48 acquired guide-quantification TSVs. It completed successfully and wrote `results/encode_c19orf43_six_bin_structural_audit.json` (a local derived result; raw TSVs and local manifests remain outside Git).
+
+**Results:**
+- 48 files audited: eight files per fraction A–F.
+- Every file contains exactly 11,613 data rows.
+- Every file has 11,613 unique composite guide keys and zero duplicate keys under the audit key definition.
+- Within each fraction, all eight files (two biological replicates × four PCR replicates) have identical composite-key sets.
+- All 15 pairwise cross-fraction comparisons have exactly 11,613 shared keys, zero left-only keys, and zero right-only keys.
+- The script's structural summary reports `identical_keys=True` and `common_keys=11613` for every fraction.
+
+The composite key is built from 1-based TSV fields 4, 7, and 12–17. The result establishes complete structural matching under this explicitly defined key; it does **not** prove that this key is the canonical OligoID, that every row is a distinct biological guide, or that the sixth fractions' values have already been correctly interpreted. Reconcile the composite key to the ENCODE guide/OligoID reference before treating it as canonical identity.
+
+**What this unlocks:** a complete matched guide-record matrix across all six sorted fractions and all PCR/biological replicate files can now be constructed without losing rows due to cross-fraction key mismatches. Keep PCR replicates nested within biological replicate, and preserve each file's original values and missingness.
+
+**What remains blocked:** the exact 17-column schema and field-5 lineage; the mapping of the composite key to OligoID; the exact sorter parameters and bin boundaries; and the upstream normalization/fraction-combination steps. Do not infer expression effects or fit the Flow-FISH MLE from structural overlap alone.
